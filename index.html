@@ -3,110 +3,646 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11111d">
-  <title>Campus TimeCapsule — 복학을 준비하는 나에게</title>
+  <meta name="theme-color" content="#11121b">
+  <title>캡슐 타임머신</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-    :root{--bg:#0e0f18;--panel:#171824;--panel2:#1d1f2e;--line:#303144;--text:#f5f1ff;--muted:#aaa7bd;--purple:#aa7bff;--purple2:#8154dd;--mint:#94e2be;--pink:#f0a7e3;--radius:22px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans KR',sans-serif;font-size:15px;line-height:1.55} button,input,textarea{font:inherit} button{cursor:pointer} a{color:inherit} .app{min-height:100vh}
-    .sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:226px;padding:25px 14px 18px;background:#11121c;border-right:1px solid #242535;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 12px 28px;font-weight:700;font-size:18px;line-height:1.25}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid #b891ff;border-radius:13px;color:#c9a9ff;background:linear-gradient(145deg,#543393,#211e3c);box-shadow:0 0 23px #9263e844}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#d3d0df;text-align:left;border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:13px;transition:.18s}.nav button:hover,.nav button.active{background:#352856;color:#f4eaff}.nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}.side-bottom{margin-top:auto;border:1px solid #292a3b;border-radius:18px;background:linear-gradient(150deg,#1a1b29,#171824);padding:15px}.side-bottom .sprout{color:var(--mint);font-size:18px}.side-bottom small{display:block;color:#d1cce0}.side-bottom strong{display:block;color:#c89dff;font-size:26px;margin-top:2px}.side-progress{height:7px;border-radius:10px;background:#303144;margin-top:12px;overflow:hidden}.side-progress span{display:block;width:60%;height:100%;border-radius:10px;background:linear-gradient(90deg,#a676ff,#db9bff)}
-    .main{margin-left:226px;min-height:100vh;padding:0 25px 35px;max-width:1700px}.topbar{height:58px;display:flex;align-items:center;justify-content:flex-end;gap:16px}.icon-btn{width:36px;height:36px;border:0;background:transparent;color:#e6e0f3;display:grid;place-items:center;border-radius:50%}.icon-btn:hover{background:#29293a}.avatar{width:36px;height:36px;border:1px solid #55546b;border-radius:50%;background:linear-gradient(145deg,#40425d,#1f2030);display:grid;place-items:center;color:#e6ddff;font-size:14px}.page{display:none}.page.active{display:block}.hero{height:370px;position:relative;overflow:hidden;border:1px solid #292839;border-radius:22px;background:radial-gradient(ellipse at 76% 23%,#d08abd55 0,transparent 25%),radial-gradient(ellipse at 83% 80%,#b8794f66 0,transparent 27%),linear-gradient(110deg,#15131f 2%,#24202f 44%,#5a3b50 72%,#171721 100%);box-shadow:inset 0 -70px 90px #17131d88}.hero:before{content:"";position:absolute;inset:0 0 35% 54%;background:linear-gradient(180deg,#b8a5d355,#f2b89f88 48%,#735369);clip-path:polygon(11% 0,100% 0,100% 100%,0 100%);opacity:.78}.hero:after{content:"";position:absolute;left:48%;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#443443,#241f2b 54%,#171720);transform:skewY(-2deg);box-shadow:0 -12px 30px #d0928a33}.hero-copy{position:relative;z-index:2;padding:42px 40px;max-width:430px}.eyebrow{color:#d5c0ff;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}.hero h1{font-size:34px;line-height:1.42;margin:10px 0 11px;letter-spacing:-.04em}.hero h1 span{color:#c39aff}.hero p{margin:0 0 23px;color:#e5ddeb;max-width:280px}.primary{border:0;color:white;background:linear-gradient(135deg,#a376f4,#8154da);border-radius:14px;padding:12px 19px;font-weight:700;box-shadow:0 8px 26px #8755e544;transition:.2s}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.hero-cube{position:absolute;z-index:2;left:55%;top:78px;width:230px;height:230px;border-radius:23px;border:2px solid #ffcdf5;background:linear-gradient(135deg,#ecb8ff3b,#9061ca38 48%,#ffcfad52);box-shadow:0 0 28px #f8c5ff6e,inset 0 0 40px #e7b9ff3b;transform:perspective(500px) rotateY(-8deg) rotateX(2deg)}.hero-cube:before{content:"";position:absolute;inset:15px;border:1px solid #f7d9ff9c;border-radius:17px}.cube-note{position:absolute;left:52px;top:61px;width:130px;height:92px;background:#f6e9d3;color:#35303c;border-radius:5px;box-shadow:0 5px 16px #27172d55;transform:rotate(-4deg);display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700}.cube-cap{position:absolute;bottom:26px;left:62px;font-size:30px}.cube-star{position:absolute;right:27px;bottom:26px;width:53px;height:45px;display:grid;place-items:center;background:linear-gradient(145deg,#f9cfb0,#9674be);border:3px solid #f7dfff;border-radius:5px;transform:rotate(8deg)}.hero-books{position:absolute;z-index:1;left:41%;bottom:27px;width:155px;height:80px}.hero-books i{position:absolute;left:0;right:0;height:24px;border-radius:4px 11px 8px 4px;background:linear-gradient(180deg,#543c3b,#211c27);border-bottom:3px solid #bd8a72;box-shadow:0 4px 9px #0c0a12}.hero-books i:nth-child(1){bottom:0}.hero-books i:nth-child(2){bottom:25px;left:10px;right:-8px;background:linear-gradient(180deg,#393341,#211d2b);border-color:#a7869d}.hero-books i:nth-child(3){bottom:50px;left:3px;right:5px}.hero-windowline{position:absolute;z-index:1;top:0;bottom:31%;left:80%;width:3px;background:#382a3b88;box-shadow:115px 0 #382a3b55}.grid{display:grid;gap:18px}.row{grid-template-columns:.92fr 1.55fr;margin-top:18px}.row2{grid-template-columns:.8fr 1.4fr;margin-top:18px}.card{background:linear-gradient(145deg,#191a28,#151621);border:1px solid #2b2c3e;border-radius:20px;padding:20px 22px;box-shadow:0 9px 28px #00000012}.card-title{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:700;margin:0 0 15px}.card-title .line-icon{color:#c59dff;display:grid;place-items:center;width:21px}.line-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}.count-number{font-size:46px;font-weight:700;letter-spacing:-.04em;margin:20px 0 2px}.count-meta{color:#c8c4d7}.progress-row{display:flex;align-items:center;gap:12px;margin-top:25px}.progress{height:13px;flex:1;background:#333448;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#aa7bff,#ce8fff);border-radius:20px}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.quick{min-height:160px;border:1px solid #38394e;border-radius:18px;padding:16px 15px;background:linear-gradient(150deg,#27283a,#202130);text-align:left;color:inherit;transition:.2s}.quick:hover{transform:translateY(-3px);border-color:#9970d8;background:#2b2840}.quick .qicon{color:#c7a0ff;margin-bottom:9px}.quick .qicon svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.8}.quick strong{display:block;color:#d8b5ff;font-size:15px;margin:2px 0 8px}.quick span{color:#ded9e8;font-size:12px;line-height:1.6}.checklist{display:grid;gap:8px}.checkline{display:flex;align-items:center;gap:11px;color:#e4dfed;font-size:13px}.checkline input{accent-color:#a778ff;width:17px;height:17px}.small-count{margin-left:auto;color:#d7c0ff;font-size:13px}.timeline{display:flex;justify-content:space-between;position:relative;padding:26px 4px 0}.timeline:before{content:"";position:absolute;top:43px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#a777ff 48%,#3c3d51 48%)}.milestone{position:relative;z-index:1;text-align:center;min-width:72px}.milestone .dot{margin:0 auto 10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid #484960;background:#27283a;color:#ded9f1;font-size:19px}.milestone.done .dot,.milestone.current .dot{border:0;background:linear-gradient(145deg,#a477f4,#794dcf);color:white}.milestone.current .dot{box-shadow:0 0 0 5px #895ed044}.milestone strong{display:block;font-size:12px}.milestone small{font-size:11px;color:#bcb7ce;display:block;margin-top:4px}.tag{display:inline-block;background:#704ab4;color:white;border-radius:20px;padding:2px 9px;font-size:10px;margin-top:6px}
-    .page-heading{display:flex;justify-content:space-between;align-items:end;margin:10px 0 20px}.page-heading h1{font-size:29px;margin:0;letter-spacing:-.04em}.page-heading p{margin:6px 0 0;color:var(--muted)}.back{border:1px solid var(--line);background:var(--panel);color:#ded9eb;border-radius:12px;padding:9px 13px}.form-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:18px}.form-stack{display:grid;gap:14px}.form-card{padding:19px 20px}.form-card h3{margin:0 0 4px;font-size:16px}.form-card p{margin:0 0 12px;color:var(--muted);font-size:13px}.field,textarea{width:100%;border:1px solid #393a4d;background:#11121c;color:#f2eff9;border-radius:11px;padding:11px 12px;outline:none}.field:focus,textarea:focus{border-color:#9b72e8;box-shadow:0 0 0 3px #996bd522}textarea{min-height:82px;resize:vertical}.input-row{display:flex;gap:8px;margin-top:8px}.input-row .field{flex:1}.counter{font-size:11px;color:#8d899f;text-align:right;margin-top:4px}.form-aside{align-self:start;position:sticky;top:18px}.aside-art{height:175px;border-radius:17px;background:radial-gradient(circle at 70% 34%,#b78cf066,transparent 22%),linear-gradient(140deg,#25213a,#413052 53%,#1c1d2e);display:grid;place-items:center;margin-bottom:17px;overflow:hidden}.aside-cube{width:89px;height:89px;border:1.5px solid #eacaff;border-radius:16px;box-shadow:0 0 30px #c78dfc66,inset 0 0 22px #d2a6ff33;transform:rotate(-8deg);display:grid;place-items:center;color:#e2bfff;font-size:38px}.hint{color:#bdb8cc;font-size:13px}.saved-toast{position:fixed;bottom:20px;right:25px;background:#232438;border:1px solid #74609e;color:#f4efff;padding:12px 17px;border-radius:13px;box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:20}.saved-toast.show{opacity:1;transform:none}
-    .course-picks{display:flex;flex-wrap:wrap;gap:9px;margin:5px 0 17px}.course-chip{border:1px solid #38394e;background:#1b1c2a;color:#dcd7e9;border-radius:24px;padding:9px 13px}.course-chip.on{border-color:#a77af0;background:#312443;color:#eddbff}.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.concept{border:1px solid #333448;background:linear-gradient(145deg,#1b1c2a,#161722);border-radius:17px;padding:16px}.concept .concept-kicker{font-size:11px;color:#a8a3b9}.concept h3{font-size:16px;margin:5px 0 13px}.statuses{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.statuses button{border:1px solid #38394c;background:#222331;color:#c8c4d4;border-radius:9px;padding:7px 3px;font-size:11px}.statuses button.selected[data-status="remember"]{background:#24513f;border-color:#64bc8b;color:#d5ffe5}.statuses button.selected[data-status="foggy"]{background:#55421d;border-color:#c6954d;color:#fff0cc}.statuses button.selected[data-status="forgot"]{background:#5b2d4a;border-color:#dc83bc;color:#ffe0f2}.map-tip{margin-top:17px;border:1px solid #393449;background:#211d2c;padding:13px 15px;border-radius:14px;color:#d9cfe9;font-size:13px}.warmup-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.warmup-list{display:grid;gap:11px;margin-top:16px}.warmup-item{display:flex;align-items:center;gap:13px;border:1px solid #343548;border-radius:15px;background:#191a27;padding:13px 15px}.warmup-item .warm-emoji{font-size:22px}.warmup-item strong{display:block}.warmup-item small{color:#a9a5b8}.warmup-item .item-link{margin-left:auto;color:#d2b3ff;text-decoration:none;font-size:13px}.empty{color:#aaa5b9;text-align:center;padding:30px 12px;border:1px dashed #39394d;border-radius:15px}.planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.day-card{padding:16px;border:1px solid #323347;border-radius:15px;background:#191a27}.day-card h3{font-size:15px;margin:0 0 12px}.day-card .checkline{padding:7px 0;border-top:1px solid #292a39}.resource-list{display:grid;gap:10px}.resource{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #333448;background:#1a1b29;border-radius:14px}.resource-icon{width:39px;height:39px;border-radius:12px;background:#302547;color:#d1aaff;display:grid;place-items:center}.resource strong{display:block}.resource small{color:#aaa5b8}.resource a{margin-left:auto;color:#c9a4ff}.footer-note{font-size:12px;color:#8d899d;margin-top:16px}
-    @media(max-width:1150px){.sidebar{width:205px}.main{margin-left:205px;padding:0 18px 30px}.quick-grid{grid-template-columns:repeat(2,1fr)}.hero-cube{left:59%;width:205px;height:205px}.row{grid-template-columns:.8fr 1.2fr}.concept-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:800px){.sidebar{width:64px;padding:17px 7px}.brand{padding:0 5px 25px}.brand-name,.nav-label,.side-bottom{display:none}.brand-mark{width:44px;height:44px}.nav button{justify-content:center;padding:12px 5px}.nav svg{width:22px;height:22px}.main{margin-left:64px;padding:0 12px 25px}.topbar{height:49px}.hero{height:345px}.hero-copy{padding:29px 24px;max-width:330px}.hero h1{font-size:27px}.hero-cube{width:150px;height:150px;left:auto;right:9%;top:174px}.cube-note{left:33px;top:37px;width:83px;height:60px;font-size:11px}.cube-cap{font-size:22px;bottom:14px;left:35px}.cube-star{width:39px;height:33px;right:16px;bottom:15px}.hero-books{display:none}.row,.row2{grid-template-columns:1fr}.form-layout{grid-template-columns:1fr}.form-aside{position:static}.form-layout>.form-aside{order:-1}.aside-art{height:100px}.aside-cube{width:62px;height:62px;font-size:26px}.page-heading h1{font-size:24px}.timeline{padding-left:0;padding-right:0}.milestone{min-width:56px}.milestone .dot{width:35px;height:35px}.timeline:before{top:43px}.milestone strong{font-size:10px}.milestone small{font-size:9px}.concept-grid{grid-template-columns:1fr 1fr}.planner-grid{grid-template-columns:1fr}}@media(max-width:520px){.hero{height:330px}.hero-copy{padding:26px 18px}.hero h1{font-size:24px}.hero p{max-width:230px;font-size:13px}.hero-cube{right:5%;top:177px;width:125px;height:125px}.quick-grid{gap:8px}.quick{min-height:140px;padding:12px}.quick span{font-size:11px}.card{padding:16px}.count-number{font-size:38px}.concept-grid{grid-template-columns:1fr}.page-heading{align-items:start;gap:10px;flex-direction:column}.timeline{overflow-x:auto;gap:9px}.milestone{flex:1}.form-card{padding:15px}.input-row{flex-direction:column}}
+    :root{--bg:#0f1018;--surface:#181a26;--surface2:#202231;--surface3:#26283a;--line:#303246;--text:#f4f1fa;--muted:#aaa7bb;--purple:#aa7bff;--purple2:#8055d5;--mint:#9ce1bb;--amber:#f3c77b;--danger:#f08ab8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:14px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.layout{min-height:100vh}
+    .sidebar{position:fixed;inset:0 auto 0 0;z-index:10;width:232px;background:#11121b;border-right:1px solid #252638;padding:24px 14px 18px;display:flex;flex-direction:column}.brand{display:flex;gap:12px;align-items:center;padding:0 11px 30px}.brand-icon{width:40px;height:40px;border:1px solid #c9a8ff;border-radius:14px;display:grid;place-items:center;color:#e1caff;background:linear-gradient(145deg,#5d3798,#211b33);box-shadow:0 0 25px #a577ff35;font-size:21px}.brand strong{display:block;font-size:16px;line-height:1.2}.brand small{display:block;color:#aaa5bd;font-size:11px;margin-top:3px}.nav{display:grid;gap:6px}.nav button{border:0;border-radius:13px;background:transparent;color:#d5d1e1;display:flex;align-items:center;gap:12px;padding:12px 13px;text-align:left;transition:.18s}.nav button:hover,.nav button.active{background:#342653;color:#f4eaff}.nav-icon{width:21px;text-align:center;font-size:19px;color:#c7a3ff}.side-card{margin-top:auto;border:1px solid #2b2d3f;background:linear-gradient(155deg,#1c1d2b,#151621);padding:15px;border-radius:17px}.side-card span{font-size:12px;color:#cbc5d8}.side-card strong{display:block;color:#c9a6ff;font-size:25px;margin-top:3px}.side-card small{display:block;color:#aaa5b8;font-size:11px}.side-meter{height:6px;background:#343548;border-radius:9px;margin-top:12px;overflow:hidden}.side-meter i{display:block;height:100%;width:48%;background:linear-gradient(90deg,#8b64e6,#d19aff);border-radius:9px}
+    .main{margin-left:232px;max-width:1600px;padding:0 28px 48px;min-height:100vh}.topbar{height:61px;display:flex;align-items:center;justify-content:flex-end;gap:10px}.status-pill{display:flex;align-items:center;gap:7px;color:#d8d4e4;border:1px solid var(--line);background:#171823;border-radius:30px;padding:7px 11px;font-size:11px}.status-pill i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px #9ce1bb}.status-pill.syncing i{background:var(--amber);box-shadow:0 0 9px #f3c77b}.status-pill.local i{background:var(--danger);box-shadow:0 0 9px #f08ab8}.avatar{width:35px;height:35px;border:1px solid #51496a;border-radius:50%;display:grid;place-items:center;background:#2a2538;color:#e0caff}
+    .page{display:none}.page.active{display:block}.hero{position:relative;overflow:hidden;min-height:330px;border:1px solid #383047;border-radius:24px;background:radial-gradient(ellipse at 82% 8%,#b981cf44,transparent 30%),radial-gradient(ellipse at 82% 98%,#ce936044,transparent 35%),linear-gradient(115deg,#181521 0%,#252033 50%,#493448 100%)}.hero:before{content:"";position:absolute;right:0;top:0;width:46%;height:74%;background:linear-gradient(165deg,#cfafd955,#f3bca277 55%,#74546a);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);opacity:.7}.hero:after{content:"";position:absolute;right:0;bottom:0;width:56%;height:30%;background:linear-gradient(180deg,#4d3946,#241f2a 70%,#16151e);transform:skewY(-2deg)}.hero-copy{position:relative;z-index:2;padding:43px 42px;max-width:570px}.eyebrow{font-size:11px;letter-spacing:.12em;color:#d2b7ff;font-weight:800;text-transform:uppercase}.hero h1{font-size:33px;line-height:1.38;letter-spacing:-.04em;margin:10px 0}.hero h1 em{font-style:normal;color:#c39aff}.hero p{max-width:345px;color:#e0d9e7;margin:0 0 20px}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,#a678f3,#8154d2);color:#fff;padding:11px 17px;font-weight:750;box-shadow:0 7px 22px #885bd144;transition:.18s}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.secondary{border:1px solid #46475c;border-radius:12px;background:#222331;color:#eee9f7;padding:9px 13px;font-size:12px;font-weight:700}.secondary:hover{border-color:#9b73df;background:#29263a}.capsule-art{position:absolute;right:15%;top:49px;z-index:2;width:214px;height:214px;border:2px solid #f1caff;border-radius:24px;background:linear-gradient(145deg,#ffd5ff28,#8c62be38 55%,#ffd1a944);box-shadow:0 0 34px #ecbaff58,inset 0 0 36px #f3d5ff21;transform:rotate(-4deg)}.capsule-art:before{content:"";position:absolute;inset:13px;border:1px solid #f9e4ff8c;border-radius:18px}.capsule-paper{position:absolute;left:39px;top:51px;width:130px;height:89px;display:grid;place-items:center;text-align:center;border-radius:5px;background:#f4e4cb;color:#453a49;box-shadow:0 8px 18px #23142c55;transform:rotate(3deg);font-weight:800;font-size:13px}.capsule-paper span{display:block;font-size:20px}.capsule-seal{position:absolute;right:27px;bottom:24px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#a879ec;color:#fff;border:2px solid #ead1ff;font-size:17px}.hero-spark{position:absolute;right:31%;top:53px;z-index:2;color:#f6d8ff;font-size:23px}
+    .row{display:grid;grid-template-columns:.8fr 1.2fr;gap:17px;margin-top:17px}.row-equal{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.card{border:1px solid #2d2f41;border-radius:19px;background:linear-gradient(145deg,#191a27,#151620);padding:20px 21px;box-shadow:0 8px 26px #00000010}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.card-title{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:800}.card-icon{color:#c8a3ff;font-size:19px}.muted{color:var(--muted)}.countdown{font-size:44px;font-weight:800;letter-spacing:-.05em;margin:17px 0 0}.countdown-meta{color:#c7c2d3;font-size:12px}.date-inline{display:flex;align-items:center;gap:9px;margin-top:15px}.date-inline input{max-width:150px}.progress{height:9px;background:#333548;border-radius:9px;overflow:hidden;margin:19px 0 5px}.progress i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#a478f1,#d39cff);border-radius:9px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{min-height:126px;border:1px solid #38394e;border-radius:15px;background:linear-gradient(145deg,#252638,#1e2030);color:inherit;padding:14px;text-align:left;transition:.18s}.quick:hover{transform:translateY(-2px);border-color:#9670d4;background:#2a2840}.quick b{display:block;color:#d3adff;margin:8px 0 4px;font-size:13px}.quick small{display:block;color:#d5d0df;font-size:11px;line-height:1.5}.quick .qi{font-size:20px;color:#c9a4ff}
+    .capsule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.capsule-card{border:1px solid #34364a;border-radius:16px;background:linear-gradient(145deg,#1e2030,#181a25);padding:16px}.capsule-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.capsule-card h3{margin:0;font-size:15px}.capsule-card .course{font-size:11px;color:#b8b3c7;margin-top:4px}.capsule-badge{border-radius:20px;background:#302446;color:#d6b8ff;font-size:10px;padding:4px 9px;white-space:nowrap}.capsule-badge.opened{background:#183026;color:#9fe2be}.capsule-card .meta{margin:14px 0 12px;font-size:11px;color:#aaa5b8;display:flex;gap:12px;flex-wrap:wrap}.capsule-card-actions{display:flex;gap:8px}.capsule-card-actions button{flex:1}.empty{border:1px dashed #414256;border-radius:15px;padding:26px 14px;text-align:center;color:#aaa5b8;font-size:13px}.small-link{border:0;background:transparent;color:#d2afff;font-size:12px;font-weight:700;padding:7px}
+    .page-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:9px 0 21px}.page-heading h1{font-size:28px;letter-spacing:-.04em;margin:0}.page-heading p{margin:5px 0 0;color:#aaa6ba}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-field{display:grid;gap:6px;color:#c7c2d3;font-size:12px}.form-field.full{grid-column:1/-1}.field{width:100%;border:1px solid #3b3d52;background:#11121b;color:#f5f1fb;border-radius:11px;padding:10px 12px;outline:none;min-height:42px}.field:focus{border-color:#a47ae9;box-shadow:0 0 0 3px #a47ae922}.field::placeholder{color:#77758a}textarea.field{min-height:90px;resize:vertical}.form-hint{font-size:11px;color:#9894a8;margin-top:3px}.link-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;margin-top:8px}.file-drop{border:1px dashed #57506a;border-radius:15px;background:#1b1a28;padding:17px}.file-drop input{max-width:100%;color:#c6c0d2}.file-list{display:grid;gap:7px;margin-top:11px}.file-chip{display:flex;align-items:center;gap:9px;border:1px solid #35364a;border-radius:10px;background:#151620;padding:8px 10px;color:#dad6e5;font-size:12px}.file-chip small{margin-left:auto;color:#9b97aa}.file-chip .remove-draft-file{border:1px solid #d6a9b6;border-radius:8px;background:#fff4f6;color:#a9435e;padding:4px 8px;font-size:10px;font-weight:700}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.preview-box{border:1px solid #3c334b;background:linear-gradient(145deg,#211b2b,#181923);border-radius:17px;padding:17px}.preview-illustration{height:130px;border-radius:14px;background:radial-gradient(circle at 55% 42%,#bb8af05c,transparent 33%),linear-gradient(145deg,#282036,#42304e);display:grid;place-items:center;margin-bottom:14px}.preview-illustration span{width:68px;height:68px;border:1px solid #e8c8ff;border-radius:17px;display:grid;place-items:center;color:#e2c1ff;font-size:30px;box-shadow:0 0 24px #c48cff55}
+    .open-shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:17px}.sealed-panel{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#9f70d642,transparent 38%),linear-gradient(145deg,#1d1a2a,#14151f);border:1px solid #39334a;border-radius:20px;padding:22px}.sealed-capsule{width:116px;height:116px;border:1.5px solid #efcfff;border-radius:24px;background:linear-gradient(145deg,#d5a3ff2f,#9b74d13a);display:grid;place-items:center;color:#e2c0ff;font-size:46px;box-shadow:0 0 29px #bc8ae544;margin-bottom:18px}.opened-content{display:grid;grid-column:1/-1;gap:16px}.open-summary{border:1px solid #403650;border-radius:16px;background:linear-gradient(145deg,#211c2b,#181923);padding:17px}.open-summary h2{font-size:17px;margin:0 0 4px}.open-summary p{color:#c2bdcf;font-size:12px;margin:0}.open-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}.material-list{display:grid;gap:8px}.material{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #343548;border-radius:12px;background:#14151f}.material-icon{width:32px;height:32px;border-radius:10px;background:#302443;color:#d3afff;display:grid;place-items:center}.material strong{display:block;font-size:12px}.material small{display:block;color:#9995a8;font-size:10px}.material button,.material a{margin-left:auto;border:0;background:none;color:#d1adff;text-decoration:none;font-size:11px;font-weight:700}.comment-quote{border-left:3px solid #aa7bff;padding:5px 0 5px 12px;color:#e5d7f5;font-size:14px}.ai-output{white-space:pre-wrap;border:1px solid #343548;background:#13141e;border-radius:12px;padding:13px;color:#d8d3e2;font-size:12px;min-height:76px}.quiz-list{display:grid;gap:9px}.quiz-item{border:1px solid #343548;border-radius:12px;padding:12px;background:#14151f}.quiz-item strong{display:block;font-size:12px;color:#e0caff}.quiz-item p{margin:5px 0 0;color:#d5d0de;font-size:12px}
+    .library-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.library-tools .field{max-width:300px}.filter-btn{border:1px solid #3a3b4e;background:#1a1b28;color:#cfcada;border-radius:20px;padding:8px 12px;font-size:11px}.filter-btn.active{border-color:#a276ed;background:#302443;color:#e5ccff}.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.resource-card{display:flex;align-items:center;gap:11px;border:1px solid #343548;border-radius:14px;background:#191a27;padding:12px}.resource-card .r-icon{width:40px;height:40px;border-radius:12px;background:#302443;color:#d5b2ff;display:grid;place-items:center;font-size:18px}.resource-card strong{display:block;font-size:12px}.resource-card small{display:block;color:#9e99ad;font-size:10px;margin-top:3px}.resource-card button,.resource-card a{margin-left:auto;border:0;background:transparent;color:#d3b1ff;font-size:11px;font-weight:700;text-decoration:none}
+    .gpa-grid{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:17px}.gpa-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gpa-result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gpa-result{border:1px solid #343548;border-radius:14px;padding:14px;background:#14151f}.gpa-result small{display:block;color:#aaa5b8;font-size:11px}.gpa-result strong{display:block;font-size:22px;margin-top:5px;color:#d8b9ff}.gpa-result strong.good{color:#9ee6bc}.gpa-result strong.bad{color:#f3a1c3}.formula{margin-top:14px;border-radius:12px;background:#211d2b;border:1px solid #40344d;padding:12px;color:#c9c1d6;font-size:11px}.notice{border:1px solid #56472f;background:#2a241a;color:#e8d5ad;border-radius:12px;padding:12px;font-size:11px;margin-top:12px}
+    .toast{position:fixed;z-index:50;right:22px;bottom:20px;transform:translateY(10px);opacity:0;pointer-events:none;background:#242338;border:1px solid #76619a;border-radius:13px;padding:12px 16px;color:#f5efff;box-shadow:0 12px 30px #0007;transition:.2s}.toast.show{transform:none;opacity:1}.modal-backdrop{position:fixed;inset:0;background:#05050bbd;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.confirm-modal{max-width:410px;width:100%;background:#1b1c29;border:1px solid #3a3b50;border-radius:18px;padding:20px}.confirm-modal h3{margin:0 0 7px}.confirm-modal p{color:#aaa6b9;font-size:13px}.confirm-actions{display:flex;justify-content:flex-end;gap:9px}
+    @media(max-width:1100px){.sidebar{width:210px}.main{margin-left:210px;padding:0 18px 35px}.capsule-art{right:9%;width:185px;height:185px}.capsule-paper{left:29px;top:43px;width:120px;height:78px}.open-shell{grid-template-columns:250px 1fr}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:820px){.sidebar{width:65px;padding:17px 7px}.brand{padding:0 3px 25px}.brand-name,.nav-label,.side-card{display:none}.brand-icon{width:45px;height:45px}.nav button{justify-content:center;padding:12px 5px}.main{margin-left:65px;padding:0 13px 30px}.hero-copy{padding:32px 25px}.hero h1{font-size:28px}.capsule-art{right:5%;top:112px;width:150px;height:150px}.capsule-paper{left:24px;top:37px;width:96px;height:68px;font-size:11px}.capsule-shell{display:none}.row,.row-equal,.gpa-grid{grid-template-columns:1fr}.open-shell{grid-template-columns:1fr}.sealed-panel{min-height:200px}.open-columns{grid-template-columns:1fr}.page-heading h1{font-size:24px}}
+    @media(max-width:560px){.main{padding-left:10px;padding-right:10px}.topbar{height:49px}.hero{min-height:335px}.hero-copy{padding:27px 18px;max-width:340px}.hero h1{font-size:25px}.hero p{max-width:245px;font-size:12px}.capsule-art{width:112px;height:112px;right:5%;top:201px;border-radius:17px}.capsule-art:before{inset:8px;border-radius:12px}.capsule-paper{left:18px;top:29px;width:73px;height:52px;font-size:9px}.capsule-paper span{font-size:15px}.capsule-seal{right:12px;bottom:11px;width:29px;height:29px;font-size:12px}.hero-spark{right:34%;top:201px}.row,.row-equal{gap:11px;margin-top:11px}.card{padding:15px}.quick-grid{grid-template-columns:1fr 1fr}.quick{min-height:112px;padding:11px}.capsule-grid,.resource-grid,.gpa-result-grid{grid-template-columns:1fr}.form-grid,.gpa-inputs{grid-template-columns:1fr}.form-field.full{grid-column:auto}.link-row{grid-template-columns:1fr}.page-heading{align-items:flex-start;flex-direction:column}.form-actions{flex-wrap:wrap}.countdown{font-size:38px}.date-inline{align-items:flex-start;flex-direction:column}.library-tools .field{max-width:none;width:100%}}
+  </style>
+  <style>
+    .capsule-art{width:154px;height:245px;right:15%;top:41px;left:auto;border-radius:78px;background:radial-gradient(ellipse at 29% 12%,#fff9 0,transparent 19%),linear-gradient(90deg,#f5dfffaa 0%,#b184d977 11%,#69488b9c 25%,#c292e957 49%,#614078a6 76%,#f1d6ff9c 100%);border:2px solid #f1d1ff;box-shadow:0 0 34px #e8b5ff66,inset 8px 0 15px #fff5,inset -11px 0 16px #3f255e66,inset 0 0 24px #f2d8ff4f;transform:perspective(650px) rotateY(-17deg) rotateZ(-5deg)}
+    .capsule-art:before{inset:8px;border:1px solid #fff9;border-radius:70px;background:linear-gradient(90deg,#fff3,transparent 24%,#fff1 55%,#36214a22 100%)}
+    .capsule-art:after{content:"";position:absolute;z-index:2;top:47%;left:-2px;right:-2px;height:13px;border-top:1px solid #ffe6ffb8;border-bottom:1px solid #ffe6ffb8;background:linear-gradient(180deg,#edc6ffb3,#7e58a29e 48%,#d7a6f7ad);box-shadow:0 2px 5px #20132e66}
+    .capsule-cap{position:absolute;z-index:1;left:5px;right:5px;height:40px;border:1px solid #ffe5ffb8;border-radius:50%;background:linear-gradient(180deg,#f8e6ff99,#8d69ae88 48%,#4e356b99);box-shadow:inset 0 5px 8px #fff6,inset 0 -5px 7px #29183e88,0 3px 7px #20132e55}
+    .capsule-cap.top{top:5px}.capsule-cap.bottom{bottom:5px;height:32px}
+    .capsule-glint{position:absolute;z-index:3;top:34px;left:18px;width:11px;height:137px;border-radius:12px;background:linear-gradient(180deg,#fff9,#fff2 55%,transparent);filter:blur(1px);pointer-events:none}
+    .capsule-paper{z-index:4;left:50%;top:78px;width:94px;height:82px;transform:translateX(-50%) rotate(2deg);font-size:10px;border:1px solid #e6d6c4}
+    .capsule-paper span{font-size:19px}.capsule-seal{z-index:5;left:50%;right:auto;bottom:26px;width:32px;height:32px;transform:translateX(-50%);font-size:12px;border-width:2px;box-shadow:0 2px 8px #24153066}
+    .sealed-capsule{position:relative;width:82px;height:142px;flex:none;border-radius:50px;border:1px solid #f0d5ff;background:radial-gradient(ellipse at 29% 12%,#fff9 0,transparent 19%),linear-gradient(90deg,#f2d7ff99,#8d67bcaa 20%,#d2a6ef66 50%,#63427da8 82%,#f1d5ff99);box-shadow:0 0 28px #bd8af05a,inset 8px 0 12px #fff5,inset -8px 0 12px #3d255566;display:grid;place-items:center;color:#f5e7ff;font-size:30px}
+    .sealed-capsule:before{content:"";position:absolute;top:7px;left:4px;right:4px;height:28px;border-radius:50%;border:1px solid #ffe6ffad;background:linear-gradient(180deg,#f9e8ff99,#8764a888);box-shadow:inset 0 4px 6px #fff5}
+    .sealed-capsule:after{content:"";position:absolute;top:48%;left:-2px;right:-2px;height:10px;border-top:1px solid #ffe6ffb8;border-bottom:1px solid #ffe6ffb8;background:linear-gradient(180deg,#e9c0ffb3,#76548e 50%,#d2a1f2b3)}
+    @media(max-width:1100px){.capsule-art{width:137px;height:220px;right:8%;top:48px}}
+    @media(max-width:820px){.capsule-art{width:122px;height:198px;right:5%;left:auto;top:105px}.capsule-paper{top:63px;width:76px;height:69px;font-size:9px}.capsule-seal{bottom:20px}.capsule-glint{height:115px}}
+    @media(max-width:560px){.capsule-art{width:94px;height:155px;right:5%;top:205px}.capsule-art:before{inset:6px}.capsule-cap{left:4px;right:4px;height:27px}.capsule-cap.bottom{height:23px}.capsule-paper{top:47px;width:61px;height:54px;font-size:8px}.capsule-paper span{font-size:14px}.capsule-seal{width:24px;height:24px;bottom:16px;font-size:9px}.capsule-glint{left:12px;top:24px;height:88px;width:7px}}
+  </style>
+  <style>
+    .capsule-card{position:relative;isolation:auto;overflow:visible;min-height:148px;display:grid;grid-template-columns:126px minmax(0,1fr);align-items:center;gap:14px;padding:8px 12px;background:none;border:0;border-radius:0;box-shadow:none}
+    .capsule-card>.capsule-details{position:relative;z-index:1;min-width:0}
+    .capsule-orb{position:relative;isolation:isolate;width:126px;height:126px;flex:none;overflow:hidden;border:1px solid #ffffffad;border-radius:50%;background:radial-gradient(ellipse at 29% 17%,#fff 0 2%,#ffffff9c 5%,#ffffff35 11%,transparent 23%),radial-gradient(ellipse at 76% 27%,#ffffff66,transparent 25%),linear-gradient(135deg,var(--capsule-color) 0 48%,#fff7 49% 50%,#ffffffbd 51% 56%,#aab1c45e 100%);box-shadow:inset 8px 4px 15px #ffffff70,inset -13px -9px 19px #34334c52,0 7px 20px #0004,0 0 16px color-mix(in srgb,var(--capsule-color) 30%,transparent)}
+    .capsule-orb:before{content:"";position:absolute;z-index:1;left:-21%;top:46%;width:142%;height:11px;transform:rotate(-49deg);border-top:1px solid #ffffffd1;border-bottom:1px solid #ffffffad;border-radius:50%;background:linear-gradient(180deg,#ffffff91,#e9edff55 50%,#ffffffb8);box-shadow:0 2px 5px #5552}
+    .capsule-orb:after{content:"";position:absolute;z-index:2;right:19%;top:18%;width:13px;height:42px;transform:rotate(-25deg);border-radius:50%;background:linear-gradient(90deg,#fff2,#fff9 45%,#fff4);filter:blur(1px)}
+    .orb-icon{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:22px;text-shadow:0 1px 8px #55416caa}
+    .capsule-card .capsule-card-top{align-items:center}.capsule-card .meta{margin:12px 0 10px;gap:8px}.capsule-card-actions button{border-radius:999px}
+    @media(max-width:560px){.capsule-card{grid-template-columns:82px minmax(0,1fr);gap:9px;min-height:104px;padding:5px 2px}.capsule-orb{width:78px;height:78px}.capsule-orb:before{height:8px}.capsule-orb:after{width:9px;height:29px}.orb-icon{font-size:17px}.capsule-card .capsule-card-top{align-items:flex-start;gap:6px}.capsule-card h3{font-size:13px}.capsule-card .capsule-badge{font-size:9px;padding:3px 6px}.capsule-card .meta{margin:8px 0;gap:5px;font-size:10px}.capsule-card-actions{gap:6px}.capsule-card-actions button{padding:8px 6px;font-size:10px}}
+  </style>
+  <style>
+    .gpa-dashboard{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:14px;align-items:start}.gpa-main-column{display:grid;gap:14px}.gpa-input-panel,.gpa-progress-card,.gpa-chart-card,.gpa-target-card,.gpa-simulation-card{background:linear-gradient(145deg,#1c1c2a,#171821);border-color:#343447}.gpa-fields{display:grid;gap:12px}.gpa-field-pair{display:grid;grid-template-columns:1fr 1fr;gap:11px}.gpa-help{margin:12px 0 0;color:#aaa5b8;font-size:11px;line-height:1.6}.scale-switch{position:relative;display:flex;gap:3px;padding:4px;border:1px solid #39384d;border-radius:14px;background:#151620}.scale-btn{border:0;border-radius:10px;background:transparent;color:#a9a4b7;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.scale-btn.active{color:#f2e8ff;background:#342746;box-shadow:inset 0 0 0 1px #74559b}.scale-switch select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.gpa-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.gpa-stat{border:1px solid #313344;border-radius:12px;background:#14151f;padding:11px;text-align:center}.gpa-stat small{display:block;color:#aaa5b8;font-size:10px}.gpa-stat strong{display:block;margin-top:3px;color:#ece5f8;font-size:20px}.gpa-stat.accent{border-color:#654a91;background:#251d34}.gpa-stat.accent strong{color:#cba7ff}.gpa-progress-label{display:flex;justify-content:space-between;margin:13px 1px 6px;font-size:10px;color:#bdb7ca}.gpa-progress-label strong{color:#cdaaff}.gpa-progress-track{height:8px;overflow:hidden;border-radius:99px;background:#353345}.gpa-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9a6bea,#c38cff);transition:width .25s}.gpa-chart{height:190px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;padding:9px 8px 0;border-bottom:1px solid #343346;background:repeating-linear-gradient(to top,transparent 0 34px,#ffffff0a 35px 36px)}.chart-column{height:100%;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.chart-column>strong{color:#ddd4ed;font-size:10px}.chart-bar-track{height:125px;width:min(42px,75%);display:flex;align-items:flex-end;justify-content:center;border-radius:7px 7px 0 0;background:#ffffff05}.chart-bar{display:block;width:100%;height:3%;min-height:3px;border-radius:7px 7px 0 0;transition:height .25s}.chart-bar.current{background:#8495ad}.chart-bar.needed{background:#f0a31c}.chart-bar.target{background:#15bd8a}.chart-bar.maximum{background:#9660ef}.chart-column small{min-height:27px;text-align:center;color:#aaa5b8;font-size:9px;line-height:1.3}.gpa-target-card,.gpa-simulation-card{margin-top:14px}.gpa-target-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gpa-target-result{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1px solid #353547;border-radius:13px;background:#14151f;padding:12px}.gpa-target-result small{color:#b8b3c7;font-size:10px}.gpa-target-result strong{font-size:25px;line-height:1.1;color:#d8b9ff}.gpa-target-result strong.good{color:#9ee6bc}.gpa-target-result strong.bad{color:#ff9aaa}.gpa-target-result span{color:#9893a7;font-size:9px}.gpa-target-result.highlight{border-color:#83612f;background:#282316}.gpa-target-result.highlight strong{color:#ffc750}.gpa-simulation-subtitle{margin:5px 0 0;color:#aaa5b8;font-size:11px}.gpa-scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gpa-scenario{border:1px solid #3a3b4e;border-radius:14px;background:#151620;padding:14px}.season-scenario{border-color:#456077}.term-scenario{border-color:#58467c}.scenario-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.scenario-heading>div{display:flex;align-items:center;gap:8px}.scenario-heading strong{font-size:12px}.scenario-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#28384a;color:#a8dcff}.term-scenario .scenario-mark{background:#302342;color:#d1a6ff}.scenario-tag{color:#b6afc4;font-size:9px}.scenario-control{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#aaa5b8;font-size:10px}.scenario-control strong{color:#d7c4f2;font-size:13px}.credit-range{width:100%;margin:13px 0 5px;accent-color:#9c6bea}.range-labels{display:flex;justify-content:space-between;color:#888397;font-size:9px}.scenario-result{margin-top:12px;border-radius:10px;background:#1c1b28;padding:10px}.scenario-result small{display:block;color:#a9a3b7;font-size:9px}.scenario-result>strong{display:block;margin:4px 0;color:#d4b1ff;font-size:22px}.scenario-result p{margin:0;color:#bdb7ca;font-size:10px;line-height:1.5}.semester-load{width:94px!important;height:31px;min-height:31px;padding:3px 8px;font-size:11px}.semester-simulation{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.semester-simulation>div{border:1px solid #343345;border-radius:10px;background:#1b1a26;padding:9px}.semester-simulation small{display:block;color:#a9a3b7;font-size:9px}.semester-simulation strong{display:block;margin-top:5px;color:#d2adff;font-size:17px}.gpa-disclaimer{margin:12px 1px 0;color:#8f8a9e;font-size:10px;line-height:1.55}
+    .library-heading-actions,.library-card-actions{display:flex;align-items:center;gap:10px}.library-card-actions .primary{padding:8px 12px;font-size:11px}.library-add-panel{margin:0 0 15px;border:1px solid #4c3b61;border-radius:14px;background:linear-gradient(145deg,#211c2b,#191923);padding:15px}.library-add-panel[hidden]{display:none}.library-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.library-add-grid .field{margin-top:6px}.library-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.resource-card{align-items:center;gap:10px}.resource-info{min-width:0;flex:1}.resource-info strong{overflow-wrap:anywhere}.resource-actions{display:flex;align-items:center;gap:7px;margin-left:auto}.resource-card .resource-actions button,.resource-card .resource-actions a{margin-left:0;border:0;border-radius:9px;background:#292437;padding:7px 10px;color:#d5b4ff;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}.resource-card .resource-actions .resource-delete{border:1px solid #593846;background:#2b1c26;color:#f0a9bc}
+  </style>
+  <style>
+    :root{--bg:#ffffff;--surface:#ffffff;--surface2:#f5f9fd;--surface3:#eaf3fa;--line:#d8e5f0;--text:#172a3d;--muted:#61758a;--purple:#287fc5;--purple2:#1765aa;--mint:#138d88;--amber:#b87908;--danger:#c44365}
+    body{background:#fff;color:#172a3d;color-scheme:light}.sidebar{background:linear-gradient(180deg,#fff,#f5f9fd);border-color:#dce7f1}.brand-icon{border-color:#6eaee0;color:#eff9ff;background:linear-gradient(145deg,#3288c4,#19527e);box-shadow:0 0 22px #3689c326}.brand small{color:#657b91}.nav button{color:#3d536a}.nav button:hover,.nav button.active{background:#e7f2fb;color:#174f7d}.nav-icon{color:#287fc5}.side-card{border-color:#d8e7f3;background:linear-gradient(155deg,#f4f9fd,#eaf3fa)}.side-card span,.side-card small{color:#62778d}.side-card strong{color:#2478b9}.side-meter{background:#d8e5ef}.side-meter i{background:linear-gradient(90deg,#347fc0,#51bdcf)}
+    .status-pill{color:#35536e;border-color:#d9e5ef;background:#f6f9fc}.avatar{border-color:#c9dcea;background:#e6f2fb;color:#276995}
+    .hero{border-color:#cbdfee;background:radial-gradient(ellipse at 82% 8%,#8fd3f055,transparent 31%),radial-gradient(ellipse at 82% 98%,#98dfe944,transparent 36%),linear-gradient(115deg,#ffffff 0%,#eff7fc 51%,#d9edf8 100%)}.hero:before{background:linear-gradient(165deg,#d9f2ff99,#a6def077 55%,#7ab6d1)}.hero:after{background:linear-gradient(180deg,#dceaf3,#f3f8fc 70%,#fff)}.eyebrow{color:#2877b5}.hero h1{color:#172b40}.hero h1 em{color:#247dbd}.hero p{color:#435e76}.primary{background:linear-gradient(135deg,#328fce,#216eb1);color:#fff;box-shadow:0 7px 20px #287fc52b}.secondary{border-color:#cad9e6;background:#f4f8fb;color:#29455f}.secondary:hover{border-color:#6da8d3;background:#e9f4fb}.capsule-art{border-color:#82c8e8;background:linear-gradient(145deg,#bfeeff55,#66b4df55 55%,#8de1ed66);box-shadow:0 0 30px #56bfe844,inset 0 0 34px #f7feff88}.capsule-art:before{border-color:#e6f9ff}.capsule-paper{box-shadow:0 8px 18px #2b506033}.capsule-seal{background:#3288c5;border-color:#e2f6ff}.hero-spark{color:#267cad}
+    .card{border-color:#dce7f0;background:#fff;box-shadow:0 7px 24px #1d476b0c}.card-icon{color:#287fc5}.muted{color:#61758a}.countdown-meta{color:#526b82}.progress{background:#deebf4}.progress i{background:linear-gradient(90deg,#328fce,#5bcbd5)}.quick{border-color:#d9e6f0;background:linear-gradient(145deg,#fff,#f1f7fc);color:#1c3145}.quick:hover{border-color:#72add4;background:#edf7fc}.quick b,.quick .qi{color:#2378b9}.quick small{color:#50677e}.capsule-card h3{color:#192e43}.capsule-card .course{color:#557089}.capsule-card .meta{color:#667b8e}.capsule-badge{background:#e6f2fb;color:#286b9c}.capsule-badge.opened{background:#e3f4ee;color:#26755f}.small-link{color:#2478b8}.empty{border-color:#cbdce9;color:#61758a}
+    .page-heading h1{color:#172a3d}.page-heading p{color:#60758a}.form-field{color:#425a70}.field{border-color:#cedde9;background:#fff;color:#172b40}.field:focus{border-color:#4594ca;box-shadow:0 0 0 3px #328bc51a}.field::placeholder{color:#92a1b1}.form-hint{color:#71869a}.file-drop{border-color:#b9d2e5;background:#f4f9fc}.file-chip{border-color:#d8e4ed;background:#f7fafc;color:#304b64}.preview-box{border-color:#d3e2ed;background:linear-gradient(145deg,#fff,#f2f8fc)}.preview-illustration{background:radial-gradient(circle at 55% 42%,#6dbde94d,transparent 34%),linear-gradient(145deg,#eff7fc,#d9eaf5)}.preview-illustration span{border-color:#80bfe4;color:#2676ad}
+    .open-shell .sealed-panel{border-color:#cddfeb;background:radial-gradient(circle at 50% 35%,#73c8eb38,transparent 39%),linear-gradient(145deg,#f7fbfe,#edf5fa)}.sealed-panel h2{color:#19344d}.sealed-capsule{border-color:#80c7e8;background:linear-gradient(145deg,#57b8ee5c,#2485ca45);color:#17699d}.open-summary{border-color:#d8e5ef;background:linear-gradient(145deg,#fff,#f3f8fc)}.material{border-color:#d8e4ee;background:#f7fafc;color:#243d54}.material-icon{background:#e3f1fa;color:#267db5}.material button,.material a{color:#267db5}.comment-quote{border-color:#368ebf;color:#36536b}.ai-output,.quiz-item{border-color:#d5e2ec;background:#f7fafc;color:#334c64}.quiz-item strong{color:#256f9f}
+    .library-tools .filter-btn{border-color:#d3e1ec;background:#f7fafc;color:#435c73}.library-tools .filter-btn.active{border-color:#6ca8d2;background:#e5f2fa;color:#205f8d}.resource-card{border-color:#d8e4ed;background:#fff;color:#20374d}.resource-card .r-icon{background:#e6f2fa;color:#287db4}.resource-card .resource-actions button,.resource-card .resource-actions a{background:#edf5fa;color:#286e9d}.resource-card .resource-actions .resource-delete{border-color:#edd1d8;background:#fff4f6;color:#ad4260}.library-add-panel{border-color:#d5e3ee;background:linear-gradient(145deg,#f7fbfe,#edf5fa)}
+    .scale-switch{border-color:#d5e2ec;background:#f5f9fc}.scale-btn{color:#5b7287}.scale-btn.active{color:#185d8e;background:#e3f1fa;box-shadow:inset 0 0 0 1px #80b5d7}.gpa-input-panel,.gpa-progress-card,.gpa-chart-card,.gpa-target-card,.gpa-simulation-card{background:linear-gradient(145deg,#fff,#f7fafc);border-color:#d9e5ee}.gpa-stat{border-color:#d8e4ed;background:#f7fafc}.gpa-stat strong{color:#243d55}.gpa-stat.accent{border-color:#8dc0df;background:#eaf5fb}.gpa-stat.accent strong{color:#176eaa}.gpa-progress-track{background:#dce8f1}.gpa-progress-track span{background:linear-gradient(90deg,#328fce,#5bcbd5)}.gpa-chart{border-color:#d8e4ed;background:repeating-linear-gradient(to top,transparent 0 34px,#1e47610b 35px 36px)}.chart-bar.current{background:#7a9bb8}.chart-bar.needed{background:#328fce}.chart-bar.target{background:#29aaa7}.chart-bar.maximum{background:#5c8ed5}.gpa-target-result{border-color:#d8e4ed;background:#f8fbfd}.gpa-target-result strong{color:#246fa5}.gpa-target-result.highlight{border-color:#8fc3df;background:#eef8fc}.gpa-target-result.highlight strong{color:#237eac}.gpa-scenario{border-color:#d4e1eb;background:#f8fbfd}.scenario-result{background:#edf5fa}.semester-simulation>div{border-color:#d5e2ec;background:#f4f8fb}.formula{border-color:#d4e2ed;background:#eef5fa;color:#3c5971}.notice{border-color:#c8dce9;background:#f0f8fc;color:#365c75}
+    .quiz-intro{margin:0;color:#61758a;font-size:11px}.quiz-item.quiz-interactive{padding:14px;border-color:#d5e2ec;background:#fff}.quiz-question-head{display:flex;align-items:flex-start;gap:9px}.quiz-type{flex:none;border-radius:999px;background:#e7f2fa;color:#256e9f;padding:4px 8px;font-size:9px;font-weight:800}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.quiz-option{min-height:38px;border:1px solid #cddde9;border-radius:10px;background:#f5f9fc;color:#34526c;padding:8px 10px;text-align:left;font-size:11px}.quiz-option.selected{border-color:#378fc2;background:#e3f2fb;color:#155c8c}.quiz-feedback{margin:10px 0 0;color:#687e92;font-size:10px}.quiz-feedback.correct{color:#237765}.quiz-feedback.incorrect{color:#a33b55}
+    .capsule-art{width:205px;height:260px;right:13%;top:32px;left:auto;border-radius:106px;background:linear-gradient(90deg,#d5f6ffbb 0%,#a5def0a8 13%,#d4f5ff77 48%,#8cc9dfaa 84%,#e4fbffb8 100%);border:2px solid #8bcbe4;transform:perspective(650px) rotateY(-12deg) rotateZ(-2deg)}
+    .hero-capsule-beads{position:absolute;z-index:4;bottom:15px;left:10px;right:10px;height:142px;display:block}
+    .hero-capsule-bead{position:absolute;width:51px;height:51px;border:1px solid #ffffffcc;border-radius:50%}
+    .hero-capsule-bead.aqua{background:linear-gradient(135deg,#79e5ef 0 46%,#ecfbff 47% 51%,#d9e2ea 52% 100%)}.hero-capsule-bead.rose{background:linear-gradient(135deg,#ffb7d4 0 46%,#fff4f7 47% 51%,#e4dce6 52% 100%)}.hero-capsule-bead.lime{background:linear-gradient(135deg,#c8eca0 0 46%,#f6fff1 47% 51%,#dbe6df 52% 100%)}.hero-capsule-bead.violet{background:linear-gradient(135deg,#c89af1 0 46%,#faf3ff 47% 51%,#dcd9e8 52% 100%)}.hero-capsule-bead.gold{background:linear-gradient(135deg,#ffe47f 0 46%,#fff9e5 47% 51%,#e6e1d3 52% 100%)}
+    .hero-capsule-bead:nth-child(1){left:2%;top:7px;z-index:3;transform:rotate(-13deg)}.hero-capsule-bead:nth-child(2){left:29%;top:17px;z-index:4;transform:rotate(9deg)}.hero-capsule-bead:nth-child(3){right:2%;top:7px;z-index:2;transform:rotate(-5deg)}.hero-capsule-bead:nth-child(4){left:19%;top:48px;z-index:6;transform:rotate(12deg)}.hero-capsule-bead:nth-child(5){right:18%;top:48px;z-index:5;transform:rotate(-9deg)}
+    .capsule-paper{z-index:8;left:50%;top:48px;bottom:auto;width:119px;height:30px;transform:translateX(-50%) rotate(-1deg);font-size:10px;border:1px solid #d2e3e9;border-radius:5px;background:#fffffff0;color:#31546a}
+    .capsule-paper span,.capsule-seal{display:none}
+    .gpa-scenario-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.combo-metrics{grid-template-columns:1fr 1fr 1fr}
+    .brand-icon{border:0;border-radius:0;background:transparent;box-shadow:none}.brand-capsule{position:relative;width:34px;height:20px;display:grid;place-items:center;overflow:hidden;border:1px solid #d8f3ff;border-radius:999px;background:linear-gradient(135deg,#66c8e9 0 46%,#f7fdff 47% 53%,#dce8ef 54% 100%);transform:rotate(-42deg)}.brand-capsule-message{width:11px;height:8px;border:1px solid #276d96;background:#fff;transform:rotate(42deg)}
+    .toast{position:fixed;z-index:50;right:22px;bottom:20px;transform:translateY(10px);opacity:0;pointer-events:none;background:#fff;border:1px solid #b8d1e3;border-radius:13px;padding:12px 16px;color:#203a50;transition:.2s}.toast.show{transform:none;opacity:1}
+    .modal-backdrop{position:fixed;inset:0;background:#10283c70;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.confirm-modal{max-width:410px;width:100%;background:#fff;border:1px solid #d2e1ec;border-radius:18px;padding:20px}.confirm-actions{display:flex;justify-content:flex-end;gap:9px}
   </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">⬡</div><div class="brand-name">Campus<br>TimeCapsule</div></div>
-    <nav class="nav" aria-label="주요 메뉴">
-      <button class="active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label">홈</span></button>
-      <button data-page="capsule"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 11h18m-11 4h4"/></svg><span class="nav-label">내 타임캡슐</span></button>
-      <button data-page="map"><svg viewBox="0 0 24 24"><path d="M4 5a3 3 0 1 0 0 6m16 2a3 3 0 1 1 0 6M7 8h5a4 4 0 0 1 4 4v1m-9 5h5a4 4 0 0 0 4-4v-1"/><path d="m9 3 2 2-2 2M15 17l2 2-2 2"/></svg><span class="nav-label">복학 로드맵</span></button>
-      <button data-page="planner"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-6 8 6v11h-6v-6h-4v6z"/><path d="M9 11h6"/></svg><span class="nav-label">워밍업 플래너</span></button>
-      <button data-page="library"><svg viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H5zM8 3v6h8V3m-8 10h8m-8 4h6"/></svg><span class="nav-label">학습 자료실</span></button>
-    </nav>
-    <div class="side-bottom"><span class="sprout">✿</span><small>복학까지</small><strong id="sideCountdown">D - 68</strong><div class="side-progress"><span></span></div></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button class="icon-btn" aria-label="알림">♧</button><div class="avatar">나</div></header>
-    <section class="page active" id="page-home">
-      <div class="hero"><div class="hero-windowline"></div><div class="hero-copy"><div class="eyebrow">A message across time</div><h1>휴학 전의 나와,<br>복학 후의 나를 잇는<br><span>타임캡슐</span> ⬡</h1><p>지금의 공부, 고민, 목표를 담아<br>복학하는 나에게 전해요.</p><button class="primary" data-go="capsule">내 타임캡슐 만들기&nbsp; →</button></div><div class="hero-books"><i></i><i></i><i></i></div><div class="hero-cube"><div class="cube-note">복학하는 나에게<br>✉</div><div class="cube-cap">🎓</div><div class="cube-star">🌄</div></div></div>
-      <div class="grid row">
-        <article class="card"><h2 class="card-title"><span class="line-icon">▦</span>복학까지 남은 시간</h2><div class="count-number" id="homeCountdown">D - 68</div><div class="count-meta">복학 예정일　 <span id="resumeDateLabel">2027.03.01</span></div><div class="progress-row"><div class="progress"><span style="width:68%"></span></div><span>68%</span></div></article>
-        <article class="card"><h2 class="card-title"><span class="line-icon">ϟ</span>바로가기</h2><div class="quick-grid">
-          <button class="quick" data-go="capsule"><div class="qicon">⬡</div><strong>타임캡슐 열기</strong><span>휴학 전에 담아둔<br>기록 확인하기</span></button>
-          <button class="quick" data-go="map"><div class="qicon">▱</div><strong>복학 로드맵</strong><span>남은 학기와 이수 계획<br>한눈에 보기</span></button>
-          <button class="quick" data-go="planner"><div class="qicon">⏱</div><strong>워밍업 플래너</strong><span>복학 전 전공 감각<br>다시 끌어올리기</span></button>
-          <button class="quick" data-go="library"><div class="qicon">▤</div><strong>학습 자료실</strong><span>전공 요약, 기출, 추천 자료<br>모아보기</span></button>
-        </div></article>
-      </div>
-      <div class="grid row2">
-        <article class="card"><h2 class="card-title"><span class="line-icon">✦</span>지금 해야 할 일 <span class="small-count" id="todoCount">0 / 5</span></h2><div class="checklist" id="todoList"></div></article>
-        <article class="card"><h2 class="card-title"><span class="line-icon">♧</span>나의 복학 여정</h2><div class="timeline"><div class="milestone done"><div class="dot">✓</div><strong>휴학 시작</strong><small>2025.09.01</small></div><div class="milestone done"><div class="dot">✓</div><strong>타임캡슐 작성</strong><small>2025.09.15</small></div><div class="milestone current"><div class="dot">↗</div><strong>위밍업 기간</strong><small>2026.12 ~ 2027.02</small><span class="tag">진행 중</span></div><div class="milestone"><div class="dot">🎓</div><strong>복학</strong><small>2027.03.01</small></div><div class="milestone"><div class="dot">⚑</div><strong>졸업 목표</strong><small>2028.08</small></div></div></article>
-      </div>
-    </section>
-    <section class="page" id="page-capsule">
-      <div class="page-heading"><div><div class="eyebrow">A note to your future self</div><h1>미래의 나에게 보내는 타임캡슐</h1><p>백지 대신 다섯 가지 질문에 답해두면, 복학한 내가 길을 다시 찾기 쉬워져요.</p></div><button class="back" data-go="home">← 홈으로</button></div>
-      <div class="form-layout"><div class="form-stack">
-        <article class="card form-card"><h3>01. 이번 학기 가장 헷갈렸던 개념 3개</h3><p>용어 태그만 간단히 입력해요. 쉼표로 구분하면 돼요.</p><input class="field" id="confusing" maxlength="120" placeholder="예: 라플라스 변환, 복소수 페이저, 중첩의 원리"><div class="counter">최대 3개</div></article>
-        <article class="card form-card"><h3>02. 내 눈높이에서 잘 이해됐던 설명 링크</h3><p>나중에 다시 검색하며 시간을 쓰지 않도록, 믿을 만한 자료를 남겨요.</p><div class="input-row"><input class="field" id="linkTitle1" placeholder="자료 이름 (예: 라플라스 정리 노트)"><input class="field" id="linkUrl1" placeholder="https:// 링크"></div><div class="input-row"><input class="field" id="linkTitle2" placeholder="두 번째 자료 이름 (선택)"><input class="field" id="linkUrl2" placeholder="https:// 링크 (선택)"></div></article>
-        <article class="card form-card"><h3>03. 시험·과제·실습 때 자주 했던 실수</h3><p>컴파일 오류, 시뮬레이션 설정, 단위 실수처럼 복학 후 다시 빠지기 쉬운 함정을 적어둬요.</p><textarea id="mistakes" maxlength="500" placeholder="예: 회로 해석에서 mA와 A 단위를 자주 혼동했다. 시뮬레이션 전 접지 노드를 확인할 것."></textarea><div class="counter" data-count="mistakes">0 / 500</div></article>
-        <article class="card form-card"><h3>04. 기억이 생생할 때 만든 자가 진단 3문제</h3><p>직접 적거나, 위에 입력한 키워드로 질문 초안을 만들어 보세요.</p><div class="input-row"><input class="field" id="quizKeywords" placeholder="문제 키워드 (예: KCL, 페이저)"><button class="back" id="generateQuestions">질문 초안 만들기 ✨</button></div><textarea id="quiz1" placeholder="질문 1"></textarea><div style="height:7px"></div><textarea id="quiz2" placeholder="질문 2"></textarea><div style="height:7px"></div><textarea id="quiz3" placeholder="질문 3"></textarea></article>
-        <article class="card form-card"><h3>05. 복학할 나에게 남기는 한 줄</h3><p>입대 전의 목표와 마음을, 미래의 내가 다시 읽을 수 있도록.</p><input class="field" id="message" maxlength="140" placeholder="예: 잠깐 멈춘 시간도 내 편이었어. 천천히 다시 시작하자."></article>
-        <div style="display:flex;justify-content:flex-end;gap:10px"><button class="back" data-go="home">나중에 할게요</button><button class="primary" id="saveCapsule">타임캡슐 저장하기</button></div>
-      </div><aside class="card form-aside"><div class="aside-art"><div class="aside-cube">✉</div></div><h2 class="card-title">미래의 나를 위한 작은 준비</h2><p class="hint">막막할 때는 지난 학기의 나를 떠올려 보세요. 그때의 시행착오와 좋은 설명이 복학 후 가장 든든한 길잡이가 됩니다.</p><div class="map-tip">🔒 기록은 이 브라우저에 저장돼요.<br>이 데모에서는 별도 계정 없이 이용할 수 있어요.</div></aside></div>
-    </section>
-    <section class="page" id="page-map">
-      <div class="page-heading"><div><div class="eyebrow">Reconnect what you learned</div><h1>기억 복구 진단 맵</h1><p>복학 후 들을 과목을 선택하고, 선수 개념이 얼마나 기억나는지 체크해요.</p></div><button class="back" data-go="home">← 홈으로</button></div>
-      <article class="card"><h2 class="card-title"><span class="line-icon">⌘</span>복학 예정 과목</h2><div class="course-picks" id="coursePicks"></div><div class="concept-grid" id="conceptGrid"></div><div class="map-tip">🧭 <b>진단 결과는 워밍업 목록에 반영돼요.</b> ‘완전 까먹음’을 고른 개념은 저장된 설명 링크와 함께 모아 볼 수 있어요.</div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="primary" data-go="planner">내 워밍업 목록 보기 →</button></div></article>
-    </section>
-    <section class="page" id="page-planner">
-      <div class="page-heading"><div><div class="eyebrow">A gentle return to study</div><h1>복학 워밍업 플래너</h1><p>한 번에 많이 하기보다, 잊은 개념부터 가볍게 깨워요.</p></div><button class="back" data-go="home">← 홈으로</button></div>
-      <article class="card"><div class="warmup-top"><h2 class="card-title" style="margin:0"><span class="line-icon">↗</span>맞춤 복귀 워밍업</h2><span class="small-count" id="warmupCount"></span></div><p class="hint">기억 진단에서 ‘완전 까먹음’을 선택한 개념과 타임캡슐 링크를 모았어요.</p><div class="warmup-list" id="warmupList"></div></article>
-      <article class="card" style="margin-top:16px"><div class="warmup-top"><h2 class="card-title" style="margin:0"><span class="line-icon">▣</span>이번 주 가벼운 복습 계획</h2><span class="small-count" id="plannerCount">0 / 5 완료</span></div><p class="hint">복학 전 부담 없이 시작할 수 있는 15분 루틴이에요.</p><div class="planner-grid" id="plannerGrid" style="margin-top:15px"></div></article>
-    </section>
-    <section class="page" id="page-library">
-      <div class="page-heading"><div><div class="eyebrow">Keep the good explanations close</div><h1>학습 자료실</h1><p>타임캡슐에 남겨둔 설명 링크를 여기서 다시 열어볼 수 있어요.</p></div><button class="back" data-go="capsule">+ 링크 추가하기</button></div>
-      <article class="card"><h2 class="card-title"><span class="line-icon">▤</span>저장한 자료</h2><div id="resourceList" class="resource-list"></div><div class="footer-note">자료는 브라우저 저장 공간에 보관됩니다.</div></article>
-    </section>
-  </main>
-</div>
-<div class="saved-toast" id="toast">저장했어요. 복학하는 내가 고마워할 거예요 ✨</div>
-<script>
-const defaultTodos=['복학 후 수강할 과목 미리 정리하기','주요 전공 개념 1회 복습하기','타임캡슐에 복학 목표 작성하기','복학 전 워밍업 스터디 시작하기','필수 참고자료 다운로드하기'];
-const defaultPlanner=[['월요일','완전 까먹은 개념 하나 다시 보기'],['화요일','개념을 내 말로 3줄 요약하기'],['수요일','저장해 둔 설명 링크 다시 보기'],['목요일','자가 진단 문제 1개 풀어보기'],['금요일','틀린 부분만 15분 복습하기']];
-const courses={
-  '회로이론 2':['라플라스 변환','KVL · KCL','복소수 페이저'],
-  '전자회로':['다이오드 동작','트랜지스터 바이어스','소신호 등가회로'],
-  '신호와 시스템':['컨볼루션','푸리에 급수','라플라스 변환'],
-  '자료구조':['포인터 · 메모리','재귀','시간복잡도'],
-  '알고리즘':['시간복잡도','재귀','그래프 탐색'],
-  '운영체제':['포인터 · 메모리','프로세스 · 스레드','동기화']
-};
-const defaultState={resumeDate:'2027-03-01',courses:['회로이론 2','전자회로'],status:{'라플라스 변환':'foggy','KVL · KCL':'remember','복소수 페이저':'forgot'},capsule:{confusing:'',links:[],mistakes:'',quizzes:['','',''],message:''},todos:defaultTodos.map(()=>false),planner:defaultPlanner.map(()=>false)};
-let state;try{state=JSON.parse(localStorage.getItem('campusTimeCapsule'))||structuredClone(defaultState)}catch{state=structuredClone(defaultState)}
-function persist(){localStorage.setItem('campusTimeCapsule',JSON.stringify(state))}
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='map')renderMap();if(page==='planner')renderWarmup();if(page==='library')renderLibrary();window.scrollTo(0,0)}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function countdown(){const days=Math.max(0,Math.ceil((new Date(state.resumeDate+'T00:00:00')-new Date())/86400000));const text='D - '+days;document.querySelector('#sideCountdown').textContent=text;document.querySelector('#homeCountdown').textContent=text;document.querySelector('#resumeDateLabel').textContent=state.resumeDate.replaceAll('-','.');}
-function renderTodos(){const box=document.querySelector('#todoList');box.innerHTML='';defaultTodos.forEach((label,i)=>{const row=document.createElement('label');row.className='checkline';row.innerHTML=`<input type="checkbox" ${state.todos[i]?'checked':''}><span>${label}</span>`;row.querySelector('input').addEventListener('change',e=>{state.todos[i]=e.target.checked;persist();renderTodos()});box.append(row)});let n=state.todos.filter(Boolean).length;document.querySelector('#todoCount').textContent=`${n} / 5`}
-function fillCapsule(){const c=state.capsule;document.querySelector('#confusing').value=c.confusing||'';document.querySelector('#linkTitle1').value=c.links?.[0]?.title||'';document.querySelector('#linkUrl1').value=c.links?.[0]?.url||'';document.querySelector('#linkTitle2').value=c.links?.[1]?.title||'';document.querySelector('#linkUrl2').value=c.links?.[1]?.url||'';document.querySelector('#mistakes').value=c.mistakes||'';document.querySelector('#quiz1').value=c.quizzes?.[0]||'';document.querySelector('#quiz2').value=c.quizzes?.[1]||'';document.querySelector('#quiz3').value=c.quizzes?.[2]||'';document.querySelector('#message').value=c.message||'';countMistakes()}
-function countMistakes(){const n=document.querySelector('#mistakes').value.length;document.querySelector('[data-count="mistakes"]').textContent=`${n} / 500`}
-document.querySelector('#mistakes').addEventListener('input',countMistakes);
-document.querySelector('#generateQuestions').addEventListener('click',()=>{const words=document.querySelector('#quizKeywords').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean);if(!words.length){toast('키워드를 먼저 입력해 주세요.');return}const w=[...words,...words];['#quiz1','#quiz2','#quiz3'].forEach((id,i)=>{const prompt=[`${w[0]}의 핵심 원리를 내 말로 설명해 보세요.`,`계산이나 회로 해석에서 ${w[1]||w[0]}을(를) 언제 적용하나요?`,`실수하기 쉬운 ${w[2]||w[0]} 관련 상황을 하나 들고, 어떻게 점검할지 적어 보세요.`][i];document.querySelector(id).value=prompt})});
-function validWebUrl(value){try{return ['http:','https:'].includes(new URL(value).protocol)}catch{return false}}
-document.querySelector('#saveCapsule').addEventListener('click',()=>{const c=state.capsule;const entered=[1,2].map(i=>({title:document.querySelector('#linkTitle'+i).value.trim(),url:document.querySelector('#linkUrl'+i).value.trim()}));if(entered.some(x=>x.url&&!validWebUrl(x.url))){toast('자료 링크는 http 또는 https 주소로 입력해 주세요.');return}c.confusing=document.querySelector('#confusing').value;c.links=entered.filter(x=>x.title&&x.url);c.mistakes=document.querySelector('#mistakes').value;c.quizzes=['#quiz1','#quiz2','#quiz3'].map(x=>document.querySelector(x).value);c.message=document.querySelector('#message').value;persist();toast('타임캡슐을 저장했어요 ✨')});
-function renderMap(){const picks=document.querySelector('#coursePicks');picks.innerHTML='';Object.keys(courses).forEach(course=>{const b=document.createElement('button');b.className='course-chip '+(state.courses.includes(course)?'on':'');b.textContent=(state.courses.includes(course)?'✓ ':'＋ ')+course;b.addEventListener('click',()=>{state.courses=state.courses.includes(course)?state.courses.filter(x=>x!==course):[...state.courses,course];persist();renderMap()});picks.append(b)});const concepts=[...new Set(state.courses.flatMap(c=>courses[c]||[]))];const box=document.querySelector('#conceptGrid');box.innerHTML=concepts.length?'':'<div class="empty" style="grid-column:1/-1">과목을 하나 선택하면 선수 개념이 나타나요.</div>';concepts.forEach(name=>{const card=document.createElement('div');card.className='concept';card.innerHTML=`<span class="concept-kicker">선수 개념</span><h3>${name}</h3><div class="statuses">${[['remember','기억남'],['foggy','가물가물'],['forgot','완전 까먹음']].map(([key,label])=>`<button data-status="${key}" class="${state.status[name]===key?'selected':''}">${label}</button>`).join('')}</div>`;card.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.status[name]=b.dataset.status;persist();renderMap()}));box.append(card)})}
-function renderWarmup(){const items=Object.entries(state.status).filter(([,v])=>v==='forgot').map(([concept])=>concept);const links=state.capsule.links||[];const box=document.querySelector('#warmupList');box.innerHTML='';document.querySelector('#warmupCount').textContent=`${items.length}개 개념`;
-  if(!items.length){box.innerHTML='<div class="empty">아직 ‘완전 까먹음’으로 표시한 개념이 없어요.<br>복학 로드맵에서 기억 상태를 체크해 보세요.</div>'}
-  items.forEach((name,i)=>{const item=document.createElement('div');item.className='warmup-item';const matching=links[i]||links[0];item.innerHTML=`<span class="warm-emoji">🧠</span><div><strong>${name}</strong><small>기초 개념부터 15분 복습해요</small></div>${matching?`<a class="item-link" href="${escapeAttr(matching.url)}" target="_blank" rel="noopener">저장 링크 열기 ↗</a>`:''}`;box.append(item)});
-  if(items.length&&!links.length){const note=document.createElement('div');note.className='map-tip';note.textContent='아직 연결된 설명 링크가 없어요. 타임캡슐에 자료를 저장하면 이 목록에서 바로 열 수 있어요.';box.append(note)}
-  const planner=document.querySelector('#plannerGrid');planner.innerHTML='';defaultPlanner.forEach(([day,label],i)=>{const card=document.createElement('div');card.className='day-card';card.innerHTML=`<h3>${day} · 15분</h3><label class="checkline"><input type="checkbox" ${state.planner[i]?'checked':''}><span>${label}</span></label>`;card.querySelector('input').addEventListener('change',e=>{state.planner[i]=e.target.checked;persist();renderWarmup()});planner.append(card)});const n=state.planner.filter(Boolean).length;document.querySelector('#plannerCount').textContent=`${n} / 5 완료`}
-function renderLibrary(){const box=document.querySelector('#resourceList');const links=state.capsule.links||[];box.innerHTML='';if(!links.length){box.innerHTML='<div class="empty">아직 저장된 자료가 없어요.<br>타임캡슐에서 복학 후 다시 보고 싶은 설명 링크를 남겨보세요.</div>';return}links.forEach((item,i)=>{const row=document.createElement('div');row.className='resource';row.innerHTML=`<div class="resource-icon">↗</div><div><strong>${escapeHtml(item.title)}</strong><small>타임캡슐에서 저장한 설명 자료</small></div><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener" aria-label="자료 열기">열기 ↗</a>`;box.append(row)})}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(s){return escapeHtml(s)}let toastTimer;function toast(message){const box=document.querySelector('#toast');box.textContent=message;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),2300)}
-renderTodos();fillCapsule();countdown();renderMap();renderWarmup();renderLibrary();
-</script>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon" role="img" aria-label="메시지를 담은 캡슐"><span class="brand-capsule"><span class="brand-capsule-message"></span></span></div><div class="brand-name"><strong>캡슐<br>타임머신</strong><small>기록 · 보관 · 복학</small></div></div>
+      <nav class="nav" aria-label="주요 메뉴">
+        <button class="active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">홈</span></button>
+        <button data-page="capsules"><span class="nav-icon">⬡</span><span class="nav-label">내 타임캡슐</span></button>
+        <button data-page="library"><span class="nav-icon">▤</span><span class="nav-label">자료실</span></button>
+        <button data-page="gpa"><span class="nav-icon">◈</span><span class="nav-label">학점 계산</span></button>
+      </nav>
+      <div class="side-card"><span>다시 캠퍼스로</span><strong id="sideDays">D - 68</strong><small id="sideDate">복학 예정일 · 2027.03.01</small><div class="side-meter"><i></i></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="status-pill local" id="syncStatus"><i></i>로컬 저장 모드</div>
+        <div class="avatar">나</div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">휴학 기간에 남기는 기록</div>
+            <h1>지금의 나를 담아,<br><em>복학하는 나에게</em></h1>
+            <p>흩어진 전공 자료와 그때의 조언을 한 캡슐에 모아두세요.<br>복학하는 날, 다시 꺼내 보기 쉽게.</p>
+            <button class="primary" data-go="create">타임캡슐 만들기&nbsp; →</button>
+          </div>
+          <div class="hero-spark">✦</div>
+          <div class="capsule-art" role="img" aria-label="투명한 타임캡슐 통 안에 서로 다른 색의 캡슐 다섯 개">
+            <span class="capsule-cap top"></span><span class="capsule-cap bottom"></span><span class="capsule-glint"></span>
+            <div class="hero-capsule-beads" aria-hidden="true">
+              <span class="hero-capsule-bead aqua"></span><span class="hero-capsule-bead rose"></span><span class="hero-capsule-bead lime"></span><span class="hero-capsule-bead violet"></span><span class="hero-capsule-bead gold"></span>
+            </div>
+            <div class="capsule-paper">복학하는 나에게</div>
+          </div>
+        </div>
+        <div class="row">
+          <article class="card">
+            <div class="card-head"><h2 class="card-title"><span class="card-icon">▦</span>복학까지 남은 시간</h2></div>
+            <div class="countdown" id="homeDays">D - 68</div>
+            <div class="countdown-meta">복학 예정일 · <span id="homeDateLabel">2027.03.01</span></div>
+            <div class="date-inline"><label class="muted" for="homeReturnDate">예정일 바꾸기</label><input class="field" type="date" id="homeReturnDate" value="2027-03-01"></div>
+            <div class="progress"><i id="returnProgress"></i></div>
+            <small class="muted">복학 준비 여정</small>
+          </article>
+          <article class="card">
+            <div class="card-head"><h2 class="card-title"><span class="card-icon">✦</span>바로가기</h2></div>
+            <div class="quick-grid">
+              <button class="quick" data-go="create"><span class="qi">⬡</span><b>타임캡슐 만들기</b><small>PDF, 링크, 코멘트를<br>한곳에 보관</small></button>
+              <button class="quick" data-go="capsules"><span class="qi">✉</span><b>캡슐 열어보기</b><small>모아둔 자료와 요약으로<br>기억 되살리기</small></button>
+              <button class="quick" data-go="gpa"><span class="qi">◈</span><b>학점 계산</b><small>목표 평점까지 필요한<br>평균 확인</small></button>
+            </div>
+          </article>
+        </div>
+        <article class="card" style="margin-top:17px">
+          <div class="card-head"><h2 class="card-title"><span class="card-icon">⬡</span>최근 타임캡슐</h2><button class="small-link" data-go="capsules">전체 보기 →</button></div>
+          <div class="capsule-grid" id="homeCapsules"></div>
+        </article>
+        <div class="row-equal">
+          <article class="card"><div class="card-head"><h2 class="card-title"><span class="card-icon">▤</span>흩어진 자료 한곳에</h2></div><p class="muted" style="font-size:13px;margin:0 0 13px">필기본, 굿노트, PDF, 설명 링크를 과목별로 모아서 복학 후 다시 찾는 시간을 줄여요.</p><button class="secondary" data-go="library">자료실 보기 →</button></article>
+          <article class="card"><div class="card-head"><h2 class="card-title"><span class="card-icon">✎</span>복학할 나에게 남길 것</h2></div><div class="comment-quote">복학 후 학점 4.0 이상<br>졸업 요건 확인 및 준비</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-capsules">
+        <div class="page-heading"><div><div class="eyebrow">Your study memories</div><h1>내 타임캡슐</h1><p>휴학 전의 과목별 기록을 모아두고, 복학할 때 열어보세요.</p></div><button class="primary" data-go="create">＋ 새 캡슐 만들기</button></div>
+        <article class="card"><div class="card-head"><h2 class="card-title"><span class="card-icon">⬡</span>보관 중인 캡슐</h2><span class="muted" id="capsuleCount"></span></div><div class="capsule-grid" id="capsuleList"></div></article>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-heading"><div><div class="eyebrow">Save a note for later</div><h1 id="formHeading">타임캡슐 만들기</h1><p>복학한 내가 꼭 알아야 할 자료와 조언을 과목별로 남겨요.</p></div><button class="secondary" data-go="capsules">← 캡슐 목록</button></div>
+        <div class="row-equal" style="align-items:start">
+          <form class="card" id="capsuleForm">
+            <div class="form-grid">
+              <label class="form-field">캡슐 이름<input class="field" id="capTitle" required maxlength="70" placeholder="예: 전공 2학년 1학기 기록"></label>
+              <label class="form-field">과목 / 분류<input class="field" id="capCourse" maxlength="60" placeholder="예: 회로이론 2"></label>
+              <label class="form-field">공백 유형<select class="field" id="capGapType"><option>군 입대</option><option>일반 휴학</option><option>워홀</option><option>건강·돌봄</option><option>진로·인턴</option><option>기타</option></select></label>
+              <label class="form-field">휴학 시작 시기<input class="field" id="capStartDate" type="date" value="2026-12-01"></label>
+              <label class="form-field">복학 예정일<input class="field" id="capReturnDate" type="date" value="2027-03-01"></label>
+              <div class="form-field full"><span>자료 파일</span><div class="file-drop"><input id="capFiles" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.heic,.txt"><div class="form-hint">Firebase Storage에 업로드되며, 미연결 시 브라우저에 저장됩니다.</div><div id="draftFiles" class="file-list"></div></div></div>
+              <div class="form-field full"><span>다시 볼 링크</span><div id="linkRows"></div><button type="button" class="secondary" id="addLink">＋ 링크 추가</button></div>
+              <label class="form-field full">간단한 요약 / 핵심 키워드<textarea class="field" id="capSummary" maxlength="900"></textarea></label>
+              <label class="form-field full">복학한 나에게 남기는 코멘트<textarea class="field" id="capComment" maxlength="600"></textarea></label>
+            </div>
+            <div class="form-actions"><button type="button" class="secondary" data-go="capsules">취소</button><button class="primary" type="submit">캡슐 봉인하기</button></div>
+          </form>
+          <aside class="preview-box"><div class="preview-illustration"><span>✉</span></div><h2 class="card-title">캡슐에 담아둘 기록</h2><p class="muted" style="font-size:12px">상태는 Firestore 공용방에 실시간 동기화되고, 첨부 파일은 Storage에 저장됩니다.</p><div class="notice">같은 URL(?room=...)으로 열면 다른 컴퓨터에서도 동일한 캡슐과 자료를 봅니다.</div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-open">
+        <div class="page-heading"><div><div class="eyebrow">A note from your past self</div><h1 id="openPageTitle">타임캡슐</h1><p id="openPageMeta" class="muted"></p></div><button class="secondary" data-go="capsules">← 캡슐 목록</button></div>
+        <div class="open-shell">
+          <aside class="sealed-panel" id="sealedPanel"><div class="sealed-capsule">✉</div><div class="eyebrow">SEALED FOR YOUR RETURN</div><h2 id="sealedTitle">복학하는 나에게</h2><p id="sealedDate" class="muted" style="font-size:12px"></p><button class="primary" id="openSeal">캡슐 열기&nbsp; ✦</button></aside>
+          <div class="opened-content" id="openedContent" hidden>
+            <div class="open-summary"><h2 id="openedTitle"></h2><p id="openedCourse"></p></div>
+            <div class="open-columns">
+              <article class="card"><div class="card-head"><h3 class="card-title"><span class="card-icon">▤</span>모아둔 자료</h3></div><div class="material-list" id="openedFiles"></div><div class="material-list" id="openedLinks" style="margin-top:8px"></div></article>
+              <article class="card"><div class="card-head"><h3 class="card-title"><span class="card-icon">✎</span>내가 남긴 코멘트</h3></div><div class="comment-quote" id="openedComment"></div></article>
+            </div>
+            <article class="card"><div class="card-head"><div><h3 class="card-title"><span class="card-icon">✧</span>핵심 요약</h3><small class="muted">간단한 요약 초안</small></div><button class="secondary" id="makeSummary">요약 다시 만들기</button></div><div id="summaryOutput" class="ai-output"></div></article>
+            <article class="card"><div class="card-head"><div><h3 class="card-title"><span class="card-icon">◇</span>복학 전 자가 진단 퀴즈</h3><small id="quizDescription" class="muted">강의자료 핵심을 OX와 4지선다로 확인해요.</small></div><button class="secondary" id="makeQuiz">질문 새로 만들기</button></div><div class="quiz-list" id="quizOutput"></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-heading"><div><div class="eyebrow">한곳에 모은 학습 자료</div><h1>자료실</h1><p>타임캡슐에 담은 자료를 찾고, 자료실에 직접 추가하거나 삭제할 수 있어요.</p></div><button class="secondary" data-go="create">＋ 새 타임캡슐 만들기</button></div>
+        <article class="card library-card">
+          <div class="card-head"><h2 class="card-title"><span class="card-icon">▤</span>저장한 자료</h2><div class="library-card-actions"><span class="muted" id="resourceCount"></span><button class="primary" type="button" id="toggleLibraryAdd">＋ 자료 추가</button></div></div>
+          <div class="library-add-panel" id="libraryAddPanel" hidden><form id="libraryAddForm"><div class="library-add-grid"><label class="form-field">저장 위치<select class="field" id="libraryDestination"><option value="__library">자료실에만 저장</option></select></label><label class="form-field">파일 추가<input class="field" id="libraryFiles" type="file" multiple></label><label class="form-field">링크 이름<input class="field" id="libraryLinkTitle" type="text"></label><label class="form-field">링크 주소<input class="field" id="libraryLinkUrl" type="url"></label></div><div class="library-form-actions"><button class="secondary" id="closeLibraryAdd" type="button">취소</button><button class="primary" type="submit">자료 저장</button></div></form></div>
+          <div class="library-tools"><input class="field" id="librarySearch" type="search" placeholder="과목이나 자료 이름 검색"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="file">파일</button><button class="filter-btn" data-filter="link">링크</button></div>
+          <div id="resourceList" class="resource-grid"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-gpa">
+        <div class="page-heading"><div><div class="eyebrow">나의 학업 계획</div><h1>학점 &amp; 목표 평점 시뮬레이터</h1></div><div class="scale-switch"><button type="button" class="scale-btn active" data-scale="4.5">4.5 만점</button><button type="button" class="scale-btn" data-scale="4.3">4.3 만점</button><select id="gpaScale" aria-hidden="true" tabindex="-1"><option value="4.5">4.5</option><option value="4.3">4.3</option></select></div></div>
+        <div class="gpa-dashboard">
+          <article class="card gpa-input-panel"><div class="card-head"><h2 class="card-title"><span class="card-icon">◈</span>기본 학점 정보 입력</h2><span class="capsule-badge">직접 수정</span></div><div class="gpa-fields"><label class="form-field">총 졸업 요구 학점<input class="field" id="totalCredits" type="number" min="1" max="300" value="130"></label><label class="form-field">현재까지 이수한 학점<input class="field" id="completedCredits" type="number" min="0" max="300" value="80"></label><div class="gpa-field-pair"><label class="form-field">현재 평점<input class="field" id="currentGpa" type="number" min="0" max="4.5" step="0.01" value="3.20"></label><label class="form-field">목표 졸업 평점<input class="field" id="targetGpa" type="number" min="0" max="4.5" step="0.01" value="3.80"></label></div></div></article>
+          <div class="gpa-main-column">
+            <article class="card gpa-progress-card"><div class="card-head"><h2 class="card-title"><span class="card-icon">①</span>남은 학점 계산</h2><span class="capsule-badge" id="gpaStatus">계산 중</span></div><div class="gpa-stats"><div class="gpa-stat"><small>졸업 요구</small><strong id="totalCreditsDisplay">130</strong></div><div class="gpa-stat"><small>현재 이수</small><strong id="completedDisplay">80</strong></div><div class="gpa-stat accent"><small>남은 학점</small><strong id="remainingCredits">50</strong></div></div><div class="gpa-progress-label"><span>학점 이수율</span><strong id="creditProgressPct">61.5%</strong></div><div class="gpa-progress-track"><span id="creditProgressFill"></span></div><p class="gpa-help" id="semesterEstimate"></p></article>
+            <article class="card gpa-chart-card"><div class="card-head"><h2 class="card-title"><span class="card-icon">▥</span>평점 비교 그래프</h2><span class="muted" id="chartScaleLabel">기준: 4.5 만점</span></div><div class="gpa-chart"><div class="chart-column"><strong id="currentBarValue">3.20</strong><div class="chart-bar-track"><span class="chart-bar current" id="currentBar"></span></div><small>현재 평점</small></div><div class="chart-column"><strong id="neededBarValue">4.50</strong><div class="chart-bar-track"><span class="chart-bar needed" id="neededBar"></span></div><small>필요 평균</small></div><div class="chart-column"><strong id="targetBarValue">3.80</strong><div class="chart-bar-track"><span class="chart-bar target" id="targetBar"></span></div><small>목표 평점</small></div><div class="chart-column"><strong id="maxBarValue">3.70</strong><div class="chart-bar-track"><span class="chart-bar maximum" id="maxBar"></span></div><small>남은 학점 만점</small></div></div></article>
+          </div>
+        </div>
+        <article class="card gpa-target-card"><div class="card-head"><h2 class="card-title"><span class="card-icon">②</span>목표 평점 달성을 위한 필요 성적 계산</h2><span class="capsule-badge" id="goalBadge">계산 중</span></div><div class="gpa-target-grid"><div class="gpa-target-result highlight"><small>필요 평균 평점 (남은 학점)</small><strong id="neededGpa">4.76</strong><span id="neededCaption"></span></div><div class="gpa-target-result"><small>남은 학점을 만점 받으면</small><strong id="maxFinalGpa">3.70</strong><span>예상 졸업 평점</span></div><div class="gpa-target-result"><small>목표 평점과 차이</small><strong id="gpaGap">-0.10</strong><span id="gapCaption"></span></div></div><div class="formula" id="gpaFormula"></div><p class="gpa-help" id="gpaNote"></p></article>
+        <article class="card gpa-simulation-card"><div class="card-head"><div><h2 class="card-title"><span class="card-icon">③</span>추가 학점 시뮬레이션</h2><p class="gpa-simulation-subtitle">미이수 필수 학점과 추가 학점을 만점으로 이수한다고 가정해 비교해요.</p></div><span class="capsule-badge" id="extraCreditBadge">계산 중</span></div><div class="gpa-scenario-grid"><section class="gpa-scenario season-scenario"><div class="scenario-heading"><div><span class="scenario-mark">☀</span><strong>안 1 · 계절학기 활용</strong></div><span class="scenario-tag">추가 학점 선택</span></div><label class="scenario-control" for="seasonCredits"><span>계절학기 추가 이수 학점</span><strong><span id="seasonCreditValue">6</span>학점</strong></label><input class="credit-range" id="seasonCredits" type="range" min="0" max="30" step="1" value="6"><div class="scenario-result"><small>추가 학점 이수 후 예상 평점</small><strong id="seasonProjection">3.58</strong><p id="seasonResultText"></p></div></section><section class="gpa-scenario term-scenario"><div class="scenario-heading"><div><span class="scenario-mark">▣</span><strong>안 2 · 추가 정규 학기</strong></div><span class="scenario-tag">학기당 이수량</span></div><label class="scenario-control" for="semesterLoad"><span>한 학기 이수 학점</span><select class="field semester-load" id="semesterLoad"><option value="12">12학점</option><option value="15" selected>15학점</option><option value="18">18학점</option></select></label><div class="semester-simulation"><div><small>목표 달성에 필요한 추가 학점</small><strong id="requiredExtraCredits">0학점</strong></div><div><small>필요한 추가 학기</small><strong id="requiredExtraTerms">0학기</strong></div></div><div class="scenario-result"><small>추가 학기 이수 후 예상 평점</small><strong id="termProjection">3.58</strong><p id="termResultText"></p></div></section><section class="gpa-scenario combo-scenario"><div class="scenario-heading"><div><span class="scenario-mark">↗</span><strong>안 3 · 계절학기 + 정규 학기</strong></div><span class="scenario-tag">두 방식 함께 활용</span></div><label class="scenario-control" for="comboSeasonCredits"><span>계절학기 추가 이수 학점</span><strong><span id="comboSeasonCreditValue">5</span>학점</strong></label><input class="credit-range" id="comboSeasonCredits" type="range" min="0" max="30" step="1" value="5"><div class="semester-simulation combo-metrics"><div><small>계절학기 추가</small><strong id="comboSeasonCreditOut">5학점</strong></div><div><small>정규 학기 최소 추가 학점</small><strong id="comboExtraCredits">계산 중</strong></div><div><small>필요한 추가 정규 학기</small><strong id="comboExtraTerms">계산 중</strong></div></div><div class="scenario-result"><small>두 방안 적용 후 총 예상 평점</small><strong id="comboProjection">3.58</strong><p id="comboResultText"></p></div></section></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div class="modal-backdrop" id="deleteModal"><div class="confirm-modal"><h3>이 타임캡슐을 삭제할까요?</h3><p>캡슐 기록과 Storage/브라우저에 저장된 첨부 파일이 함께 삭제됩니다.</p><div class="confirm-actions"><button class="secondary" id="cancelDelete">취소</button><button class="primary" id="confirmDelete">삭제하기</button></div></div></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCnZBAPZ9ZvsX_CyT6KoxZ1yJyvDncZgeg",
+      authDomain: "huhak-36980.firebaseapp.com",
+      projectId: "huhak-36980",
+      storageBucket: "huhak-36980.firebasestorage.app",
+      messagingSenderId: "101116854474",
+      appId: "1:101116854474:web:2da29b82003286c9eb7433",
+      measurementId: "G-6YDWHP2FG0"
+    };
+
+    const DEFAULT_ROOM = 'default-capsule-room';
+    const roomId = (() => {
+      const fromQuery = new URLSearchParams(location.search).get('room');
+      const clean = (fromQuery || localStorage.getItem('capsuleRoomId') || DEFAULT_ROOM).trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const finalRoom = clean || DEFAULT_ROOM;
+      localStorage.setItem('capsuleRoomId', finalRoom);
+      return finalRoom;
+    })();
+
+    const STORAGE_KEY = 'campusCapsuleReframe_v1_' + roomId;
+    const boilerFiles = [
+      {id:'boiler-w12',name:'가스터빈및보일러_12주차_배기가스보일러와폐열회수.pdf',type:'application/pdf',size:3273604,path:'materials/12-exhaust-gas-boiler-heat-recovery.pdf'},
+      {id:'boiler-w13',name:'가스터빈및보일러_13주차_보일러자동제어.pdf',type:'application/pdf',size:2723414,path:'materials/13-boiler-automatic-control.pdf'},
+      {id:'boiler-w14',name:'가스터빈및보일러_14주차_고장탐지검사보수.pdf',type:'application/pdf',size:3362210,path:'materials/14-boiler-fault-inspection-maintenance.pdf'}
+    ];
+    const boilerSummary = '핵심 요약\n12주차 · 배기가스 보일러와 폐열회수: 주기관의 배기가스 폐열을 회수해 증기를 만들고, 저부하에서 낮아지는 가스 유속으로 인한 그을음과 저온 부식을 관리합니다.\n13주차 · 보일러 자동제어: 설정값과 측정값의 차이를 줄이는 피드백 제어를 사용합니다. 드럼 수위 3요소 제어는 수위·증기 유량·급수 유량을 함께 보고, 연소 부하 변화 때 공기와 연료의 응답 순서를 맞춥니다.\n14주차 · 고장탐지·검사·보수: 저수위·화염 소실·누설 같은 증상을 원인과 조치로 연결하고, 안전하게 점검합니다.';
+    const numericalFiles = [
+      {id:'numerical-ch8-1',name:'수치해석_Ch8. 수치해석을 이용한 적분(1).pdf',type:'application/pdf',size:546362,path:'materials/numerical-analysis-ch8-integration-1.pdf'},
+      {id:'numerical-ch8-2',name:'수치해석_Ch8. 수치해석을 이용한 적분(2).pdf',type:'application/pdf',size:909796,path:'materials/numerical-analysis-ch8-integration-2.pdf'}
+    ];
+    const numericalSummary = '핵심 요약\nCh.8 적분(1): 원시함수를 구하기 어렵거나 자료점만 있는 경우, 구간을 나눠 면적의 합으로 정적분을 근사합니다. 사다리꼴 공식은 양 끝점을 직선으로 연결하고, 간격 h를 절반으로 줄이면 오차는 대략 1/4로 줄어듭니다.\nCh.8 적분(2): 심슨 공식은 세 점을 지나는 2차 보간으로 곡선을 근사하고, 가우스 구적법은 선택한 점의 함수값을 가중합해 적분합니다.';
+    const demoCapsule = {id:'sample-capsule',title:'해군 입대 후 체크리스트',course:'수치해석',gapType:'군 입대',startDate:'2026-12-01',returnDate:'2027-03-01',summary:numericalSummary,aiSummary:numericalSummary,comment:'적분 공식마다 근사 아이디어와 오차를 비교하고, 풀이에서 구간 수와 간격을 꼭 확인하자.',links:[],files:numericalFiles,createdAt:'2026-12-01',openedAt:null,demo:true};
+    const demoCapsule2 = {id:'sample-capsule-2',title:'워홀을 다녀온 후 점검리스트',course:'가스터빈 및 보일러',gapType:'워홀',startDate:'2026-12-10',returnDate:'2027-03-01',summary:boilerSummary,aiSummary:boilerSummary,comment:'강의 자료를 차례로 복습하고, 화염 소실과 저수위 대응 절차를 다시 확인하자.',links:[],files:boilerFiles,createdAt:'2026-12-10',openedAt:null,demo:true};
+    const defaultState = {returnDate:'2027-03-01',capsules:[demoCapsule,demoCapsule2],resources:[],gpa:{total:130,completed:100,current:3.3,target:3.8,scale:4.5,seasonCredits:6,comboSeasonCredits:5,semesterLoad:15}};
+
+    function normalizeState(raw) {
+      const base = structuredClone(defaultState);
+      const merged = { ...base, ...(raw || {}), gpa: { ...base.gpa, ...(raw?.gpa || {}) } };
+      merged.capsules = Array.isArray(merged.capsules) && merged.capsules.length ? merged.capsules : [demoCapsule, demoCapsule2];
+      merged.resources = Array.isArray(merged.resources) ? merged.resources : [];
+      merged.returnDate = merged.returnDate || base.returnDate;
+      return merged;
+    }
+
+    let state = normalizeState((() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { return null; } })());
+    let draftFiles = [], selectedCapsuleId = null, pendingDeleteId = null, activeFilter = 'all', toastTimer, applyingRemote = false;
+    let firebaseReady = false, auth = null, db = null, storage = null, currentUid = null;
+
+    function setSyncStatus(mode, text) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      el.className = 'status-pill ' + mode;
+      el.innerHTML = '<i></i>' + text;
+    }
+    function sharedDocRef() { return doc(db, 'sharedRooms', roomId, 'state', 'main'); }
+
+    async function persist(toastMsg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!firebaseReady || !currentUid || applyingRemote) return;
+      try {
+        setSyncStatus('syncing', `공용방(${roomId}) 저장 중...`);
+        await setDoc(sharedDocRef(), { updatedAt: new Date().toISOString(), updatedBy: currentUid, data: state }, { merge: true });
+        setSyncStatus('', `공용방(${roomId}) 동기화됨`);
+        if (toastMsg) showToast(toastMsg);
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('local', '저장 실패 (Rules 확인)');
+        if (toastMsg) showToast('공용 저장에 실패했어요. 규칙/권한을 확인해 주세요.');
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        setSyncStatus('syncing', '공용방 연결 중...');
+        const app = initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        storage = getStorage(app);
+        await signInAnonymously(auth);
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) return;
+          currentUid = user.uid;
+          firebaseReady = true;
+          const refDoc = sharedDocRef();
+          const snap = await getDoc(refDoc);
+          if (!snap.exists()) {
+            await setDoc(refDoc, { updatedAt: new Date().toISOString(), updatedBy: user.uid, data: state });
+          }
+          onSnapshot(refDoc, (docSnap) => {
+            if (!docSnap.exists() || !docSnap.data()?.data) return;
+            applyingRemote = true;
+            state = normalizeState(docSnap.data().data);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            initialize();
+            applyingRemote = false;
+            setSyncStatus('', `공용방(${roomId}) 실시간 연결`);
+          });
+        });
+      } catch (err) {
+        console.error(err);
+        firebaseReady = false;
+        setSyncStatus('local', '로컬 저장 모드');
+      }
+    }
+
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open('campusCapsuleFiles_v1', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('files')) req.result.createObjectStore('files', { keyPath: 'id' }); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function storeLocalFile(id, capsuleId, file) {
+      const dbLocal = await openDb();
+      return new Promise((resolve, reject) => {
+        const tx = dbLocal.transaction('files', 'readwrite');
+        tx.objectStore('files').put({ id, capsuleId, name: file.name, type: file.type, size: file.size, blob: file });
+        tx.oncomplete = () => { dbLocal.close(); resolve(); };
+        tx.onerror = () => { dbLocal.close(); reject(tx.error); };
+      });
+    }
+    async function loadLocalFile(id) {
+      const dbLocal = await openDb();
+      return new Promise((resolve, reject) => {
+        const tx = dbLocal.transaction('files', 'readonly');
+        const req = tx.objectStore('files').get(id);
+        req.onsuccess = () => { dbLocal.close(); resolve(req.result || null); };
+        req.onerror = () => { dbLocal.close(); reject(req.error); };
+      });
+    }
+    async function deleteLocalFile(id) {
+      try {
+        const dbLocal = await openDb();
+        await new Promise((resolve, reject) => {
+          const tx = dbLocal.transaction('files', 'readwrite');
+          tx.objectStore('files').delete(id);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        dbLocal.close();
+      } catch {}
+    }
+
+    async function storeFile(capsuleId, file) {
+      const id = 'file-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      if (firebaseReady && currentUid && storage) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `sharedRooms/${roomId}/capsules/${capsuleId}/${id}_${safeName}`;
+        const storageRef = ref(storage, storagePath);
+        await uploadBytes(storageRef, file, { contentType: file.type || 'application/octet-stream' });
+        const url = await getDownloadURL(storageRef);
+        return { id, name: file.name, type: file.type, size: file.size, storagePath, url, provider: 'firebase' };
+      }
+      await storeLocalFile(id, capsuleId, file);
+      return { id, name: file.name, type: file.type, size: file.size, provider: 'local' };
+    }
+
+    async function removeFileMeta(fileMeta) {
+      if (!fileMeta) return;
+      if (fileMeta.provider === 'firebase' && fileMeta.storagePath && storage) {
+        try { await deleteObject(ref(storage, fileMeta.storagePath)); } catch (e) { console.warn(e); }
+      }
+      await deleteLocalFile(fileMeta.id);
+    }
+
+    function findFileMeta(id, ownerId) {
+      if (ownerId) {
+        const owner = state.capsules.find(c => c.id === ownerId);
+        const found = (owner?.files || []).find(f => f.id === id);
+        if (found) return found;
+      }
+      for (const cap of state.capsules) {
+        const found = (cap.files || []).find(f => f.id === id);
+        if (found) return found;
+      }
+      return (state.resources || []).find(r => r.id === id) || null;
+    }
+
+    async function openStoredFile(id, ownerId) {
+      const meta = findFileMeta(id, ownerId);
+      if (meta?.url) return window.open(meta.url, '_blank', 'noopener');
+      if (meta?.path) return window.open(meta.path, '_blank', 'noopener');
+      const preview = window.open('about:blank', '_blank');
+      try {
+        const file = await loadLocalFile(id);
+        if (!file?.blob) { if (preview) preview.close(); return showToast('이 파일은 현재 기기에 없어요.'); }
+        const url = URL.createObjectURL(file.blob);
+        if (preview) preview.location.replace(url);
+        setTimeout(() => URL.revokeObjectURL(url), 120000);
+      } catch {
+        if (preview) preview.close();
+        showToast('파일을 열 수 없어요.');
+      }
+    }
+
+    function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function fmtDate(v){if(!v)return'날짜 미정';const p=v.split('-');return p.length===3?`${p[0]}.${p[1]}.${p[2]}`:v}
+    function localToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+    function formatSize(s){if(s<1024)return s+' B';if(s<1048576)return(s/1024).toFixed(1)+' KB';return(s/1048576).toFixed(1)+' MB'}
+    function showToast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+
+    function go(page){
+      document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));
+      const navPage=page==='open'?'capsules':page;
+      document.querySelectorAll('.nav button').forEach(el=>el.classList.toggle('active',el.dataset.page===navPage));
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(page==='home')renderHome();if(page==='capsules')renderCapsules();if(page==='library')renderLibrary();if(page==='gpa')renderGpa();
+    }
+    document.querySelectorAll('[data-page],[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.page||el.dataset.go)));
+
+    function daysUntil(date){return Math.max(0,Math.ceil((new Date(date+'T00:00:00')-new Date())/86400000))}
+    function renderCountdown(){
+      const date=state.returnDate||defaultState.returnDate;const days=daysUntil(date);
+      document.getElementById('homeDays').textContent='D - '+days;document.getElementById('sideDays').textContent='D - '+days;
+      document.getElementById('sideDate').textContent='복학 예정일 · '+fmtDate(date);document.getElementById('homeDateLabel').textContent=fmtDate(date);
+      document.getElementById('homeReturnDate').value=date;
+      document.getElementById('returnProgress').style.width=Math.max(8,Math.min(100,Math.round(100-days/730*100)))+'%';
+    }
+    document.getElementById('homeReturnDate').addEventListener('change',async function(){
+      state.returnDate=this.value||defaultState.returnDate;renderCountdown();await persist('복학 예정일을 저장했어요.');
+    });
+
+    const capsulePalette=['#4dbedc','#ed92b5','#a7cf72','#9a80dd','#e5b353','#4f91d3','#df8772','#66bfa3','#c575ad','#829ab3'];
+    function capsuleCard(c){
+      const seed=Array.from(String(c.id||c.title||'')).reduce((t,ch)=>t+ch.charCodeAt(0),0);
+      const tint=c.color||capsulePalette[seed%capsulePalette.length];
+      return `<article class="capsule-card"><div class="capsule-orb" style="--capsule-color:${tint}"><span class="orb-icon">✦</span></div><div class="capsule-details"><div class="capsule-card-top"><div><h3>${esc(c.title)}</h3><div class="course">${esc(c.course||'과목 미분류')}</div></div><span class="capsule-badge ${c.openedAt?'opened':''}">${c.openedAt?'개봉함':'보관 중'}${c.demo?' · 예시':''}</span></div><div class="meta"><span>⌁ ${esc(c.gapType||'공백 유형 미입력')}</span><span>복학 ${fmtDate(c.returnDate)}</span><span>자료 ${(c.files||[]).length+(c.links||[]).length}개</span></div><div class="capsule-card-actions"><button class="secondary" data-open="${esc(c.id)}">${c.openedAt?'다시 열기':'캡슐 열기'} →</button><button class="secondary" data-delete="${esc(c.id)}">삭제</button></div></div></article>`;
+    }
+    function bindCapsuleActions(root){
+      root.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openCapsule(b.dataset.open)));
+      root.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{pendingDeleteId=b.dataset.delete;document.getElementById('deleteModal').classList.add('show')}));
+    }
+    function renderCapsules(){
+      const list=state.capsules.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+      document.getElementById('capsuleCount').textContent=list.length+'개';
+      const box=document.getElementById('capsuleList');
+      box.innerHTML=list.length?list.map(capsuleCard).join(''):'<div class="empty" style="grid-column:1/-1">아직 만든 캡슐이 없어요.</div>';
+      bindCapsuleActions(box);
+    }
+    function renderHome(){
+      renderCountdown();
+      const list=state.capsules.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,2);
+      const box=document.getElementById('homeCapsules');
+      box.innerHTML=list.length?list.map(capsuleCard).join(''):'<div class="empty" style="grid-column:1/-1">첫 타임캡슐을 만들어보세요.</div>';
+      bindCapsuleActions(box);
+    }
+
+    function addLinkRow(title='',url=''){
+      const wrap=document.createElement('div');wrap.className='link-row';
+      wrap.innerHTML=`<input class="field link-title" placeholder="자료 이름" value="${esc(title)}"><input class="field link-url" type="url" placeholder="https:// 링크 주소" value="${esc(url)}"><button class="secondary remove-link" type="button">삭제</button>`;
+      wrap.querySelector('.remove-link').addEventListener('click',()=>wrap.remove());
+      document.getElementById('linkRows').appendChild(wrap);
+    }
+    document.getElementById('addLink').addEventListener('click',()=>addLinkRow());
+    function renderDraftFiles(){
+      const box=document.getElementById('draftFiles');
+      box.innerHTML=draftFiles.map((f,i)=>`<div class="file-chip"><span>▤</span>${esc(f.name)}<small>${formatSize(f.size)}</small><button type="button" class="remove-draft-file" data-rm="${i}">삭제</button></div>`).join('');
+      box.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{draftFiles.splice(Number(b.dataset.rm),1);renderDraftFiles()}));
+    }
+    document.getElementById('capFiles').addEventListener('change',function(){draftFiles=draftFiles.concat(Array.from(this.files||[]));this.value='';renderDraftFiles()});
+    function resetForm(){document.getElementById('capsuleForm').reset();document.getElementById('capStartDate').value=localToday();document.getElementById('capReturnDate').value=state.returnDate;draftFiles=[];renderDraftFiles();document.getElementById('linkRows').innerHTML='';addLinkRow()}
+
+    document.getElementById('capsuleForm').addEventListener('submit',async function(e){
+      e.preventDefault();
+      const title=document.getElementById('capTitle').value.trim();
+      const links=Array.from(document.querySelectorAll('.link-row')).map(r=>({title:r.querySelector('.link-title').value.trim(),url:r.querySelector('.link-url').value.trim()})).filter(x=>x.title||x.url);
+      for(const l of links){try{const u=new URL(l.url);if(!l.title||!['http:','https:'].includes(u.protocol))throw 0}catch{return showToast('링크 이름과 http/https 주소를 확인해 주세요.')}}
+      const id='capsule-'+Date.now();
+      const files=[];
+      try{
+        if(draftFiles.length)showToast('파일을 업로드하는 중...');
+        for(const f of draftFiles)files.push(await storeFile(id,f));
+      }catch(err){
+        console.error(err);
+        for(const saved of files)await removeFileMeta(saved);
+        return showToast('파일 업로드에 실패했어요. Storage 규칙/결제 상태를 확인해 주세요.');
+      }
+      const cap={id,title,course:document.getElementById('capCourse').value.trim(),gapType:document.getElementById('capGapType').value,startDate:document.getElementById('capStartDate').value,returnDate:document.getElementById('capReturnDate').value||state.returnDate,summary:document.getElementById('capSummary').value.trim(),comment:document.getElementById('capComment').value.trim(),color:capsulePalette[Math.floor(Math.random()*capsulePalette.length)],links,files,createdAt:localToday(),openedAt:null,demo:false};
+      state.capsules.unshift(cap);state.returnDate=cap.returnDate;resetForm();await persist('타임캡슐을 봉인했어요.');go('capsules');
+    });
+
+    document.getElementById('cancelDelete').addEventListener('click',()=>{pendingDeleteId=null;document.getElementById('deleteModal').classList.remove('show')});
+    document.getElementById('confirmDelete').addEventListener('click',async()=>{
+      if(!pendingDeleteId)return;const id=pendingDeleteId;const target=state.capsules.find(c=>c.id===id);
+      for(const f of (target?.files||[]))await removeFileMeta(f);
+      state.capsules=state.capsules.filter(c=>c.id!==id);pendingDeleteId=null;document.getElementById('deleteModal').classList.remove('show');
+      await persist('타임캡슐을 삭제했어요.');renderCapsules();renderHome();
+    });
+
+    function openCapsule(id){
+      selectedCapsuleId=id;const cap=state.capsules.find(c=>c.id===id);if(!cap)return;
+      if(!cap.openedAt)cap.openedAt=new Date().toISOString();
+      document.getElementById('openPageTitle').textContent=cap.title;
+      document.getElementById('openPageMeta').textContent=`${cap.course||'과목 미분류'} · ${cap.gapType||''} · 복학 ${fmtDate(cap.returnDate)}`;
+      document.getElementById('sealedPanel').hidden=true;document.getElementById('openedContent').hidden=false;
+      renderOpened(cap);persist();go('open');
+    }
+    document.getElementById('openSeal').addEventListener('click',async()=>{
+      const cap=state.capsules.find(c=>c.id===selectedCapsuleId);if(!cap)return;
+      cap.openedAt=new Date().toISOString();document.getElementById('sealedPanel').hidden=true;document.getElementById('openedContent').hidden=false;
+      renderOpened(cap);await persist('캡슐을 열었어요.');
+    });
+
+    function makeSummary(cap){
+      const s=(cap.summary||'').trim();
+      const files=(cap.files||[]).map(f=>'• '+f.name).join('\n');
+      return [s||'저장된 요약이 없어요.',files?'첨부 자료\n'+files:'',cap.comment?'코멘트\n'+cap.comment:''].filter(Boolean).join('\n\n');
+    }
+    function makeQuizQuestions(cap){
+      const topic=cap.course||cap.title||'전공 자료';
+      return[
+        {type:'O / X',question:`${topic} 자료는 제목만으로 본문 세부 내용을 모두 확인했다고 볼 수 있다.`,options:[{key:'O',label:'O · 맞다'},{key:'X',label:'X · 틀리다'}],answer:'X',explanation:'원문 파일을 열어 수식과 조건을 직접 확인해야 합니다.'},
+        {type:'4지선다',question:'복학 후 가장 먼저 점검해야 할 것은 무엇일까요?',options:[{key:'A',label:'A. 핵심 개념·조건·예제 풀이'},{key:'B',label:'B. 파일명만 외우기'},{key:'C',label:'C. 단위 생략하기'},{key:'D',label:'D. 자료 삭제하기'}],answer:'A',explanation:'개념과 조건, 예제를 함께 복습해야 합니다.'}
+      ];
+    }
+    function renderQuiz(cap){
+      const questions=makeQuizQuestions(cap);const box=document.getElementById('quizOutput');
+      box.innerHTML=questions.map((q,i)=>`<div class="quiz-item quiz-interactive"><div class="quiz-question-head"><span class="quiz-type">${esc(q.type)}</span><strong>${i+1}. ${esc(q.question)}</strong></div><div class="quiz-options">${q.options.map(o=>`<button type="button" class="quiz-option" data-qi="${i}" data-k="${esc(o.key)}">${esc(o.label)}</button>`).join('')}</div><p class="quiz-feedback">선택지를 눌러 답해 보세요.</p></div>`).join('');
+      box.querySelectorAll('[data-k]').forEach(btn=>btn.addEventListener('click',()=>{
+        const q=questions[Number(btn.dataset.qi)];const item=btn.closest('.quiz-item');
+        item.querySelectorAll('.quiz-option').forEach(x=>x.classList.toggle('selected',x===btn));
+        const ok=btn.dataset.k===q.answer;const fb=item.querySelector('.quiz-feedback');
+        fb.textContent=(ok?'정답이에요. ':'아쉬워요. ')+q.explanation;fb.className='quiz-feedback '+(ok?'correct':'incorrect');
+      }));
+    }
+    function renderOpened(cap){
+      document.getElementById('openedTitle').textContent=cap.title;
+      document.getElementById('openedCourse').textContent=`${cap.course||'과목 미분류'} · 복학 ${fmtDate(cap.returnDate)}`;
+      document.getElementById('openedComment').textContent=cap.comment||'남겨둔 코멘트가 없습니다.';
+      cap.aiSummary=cap.aiSummary||makeSummary(cap);document.getElementById('summaryOutput').textContent=cap.aiSummary;
+      const fb=document.getElementById('openedFiles');
+      fb.innerHTML=(cap.files||[]).length?(cap.files||[]).map(f=>`<div class="material"><span class="material-icon">▤</span><div><strong>${esc(f.name)}</strong><small>${formatSize(f.size||0)} · ${f.url?'Cloud Storage':f.path?'강의 자료 PDF':'로컬'}</small></div><button data-open-file="${esc(f.id)}">열기</button></div>`).join(''):'<div class="empty">첨부 파일 없음</div>';
+      fb.querySelectorAll('[data-open-file]').forEach(b=>b.addEventListener('click',()=>openStoredFile(b.dataset.openFile,cap.id)));
+      const lb=document.getElementById('openedLinks');
+      lb.innerHTML=(cap.links||[]).length?(cap.links||[]).map(l=>`<div class="material"><span class="material-icon">↗</span><div><strong>${esc(l.title)}</strong></div><a href="${esc(l.url)}" target="_blank" rel="noopener">열기 ↗</a></div>`).join(''):'<div class="empty">저장한 링크 없음</div>';
+      renderQuiz(cap);
+    }
+    document.getElementById('makeSummary').addEventListener('click',async()=>{const cap=state.capsules.find(c=>c.id===selectedCapsuleId);if(!cap)return;cap.aiSummary=makeSummary(cap);renderOpened(cap);await persist('요약을 다시 만들었어요.')});
+    document.getElementById('makeQuiz').addEventListener('click',()=>{const cap=state.capsules.find(c=>c.id===selectedCapsuleId);if(cap)renderOpened(cap);showToast('질문을 새로 만들었어요.')});
+
+    function populateLibraryDestination(){const sel=document.getElementById('libraryDestination');sel.innerHTML='<option value="__library">자료실에만 저장</option>'+state.capsules.map(c=>`<option value="${esc(c.id)}">타임캡슐 · ${esc(c.title)}</option>`).join('')}
+    function renderLibrary(){
+      populateLibraryDestination();const q=(document.getElementById('librarySearch').value||'').trim().toLowerCase();const rows=[];
+      state.capsules.forEach(cap=>{(cap.files||[]).forEach(f=>rows.push({kind:'file',name:f.name,course:cap.course||'미분류',capsule:cap.title,id:f.id,ownerId:cap.id,size:f.size}));(cap.links||[]).forEach((l,i)=>rows.push({kind:'link',name:l.title,course:cap.course||'미분류',capsule:cap.title,id:l.id||'legacy-link-'+i,ownerId:cap.id,url:l.url}))});
+      (state.resources||[]).forEach(r=>rows.push({kind:r.kind,name:r.name,course:r.course||'자료실',capsule:r.capsule||'자료실 직접 저장',id:r.id,ownerId:'',url:r.url,size:r.size}));
+      const filtered=rows.filter(r=>(activeFilter==='all'||r.kind===activeFilter)&&(!q||(r.name+' '+r.course+' '+r.capsule).toLowerCase().includes(q)));
+      document.getElementById('resourceCount').textContent=filtered.length+'개';
+      const box=document.getElementById('resourceList');
+      box.innerHTML=filtered.length?filtered.map(r=>`<article class="resource-card"><span class="r-icon">${r.kind==='file'?'▤':'↗'}</span><div class="resource-info"><strong>${esc(r.name)}</strong><small>${esc(r.course)} · ${esc(r.capsule)}</small></div><div class="resource-actions">${r.kind==='file'?`<button type="button" data-res-file="${esc(r.id)}" data-owner="${esc(r.ownerId)}">열기</button>`:`<a href="${esc(r.url)}" target="_blank" rel="noopener">열기 ↗</a>`}<button type="button" class="resource-delete" data-del-kind="${r.kind}" data-owner="${esc(r.ownerId)}" data-res-id="${esc(r.id)}">삭제</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">저장된 자료가 없어요.</div>';
+      box.querySelectorAll('[data-res-file]').forEach(b=>b.addEventListener('click',()=>openStoredFile(b.dataset.resFile,b.dataset.owner)));
+      box.querySelectorAll('[data-del-kind]').forEach(b=>b.addEventListener('click',async()=>{
+        if(!window.confirm('이 자료를 삭제할까요?'))return;const owner=state.capsules.find(c=>c.id===b.dataset.owner);
+        if(owner){if(b.dataset.delKind==='file'){const f=(owner.files||[]).find(x=>x.id===b.dataset.resId);await removeFileMeta(f);owner.files=(owner.files||[]).filter(x=>x.id!==b.dataset.resId)}else{owner.links=(owner.links||[]).filter((l,i)=>(l.id||'legacy-link-'+i)!==b.dataset.resId)}}
+        else{const r=(state.resources||[]).find(x=>x.id===b.dataset.resId);if(r?.kind==='file')await removeFileMeta(r);state.resources=(state.resources||[]).filter(x=>x.id!==b.dataset.resId)}
+        await persist('자료를 삭제했어요.');renderLibrary();renderCapsules();renderHome();
+      }));
+    }
+    document.getElementById('librarySearch').addEventListener('input',renderLibrary);
+    document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderLibrary()}));
+    document.getElementById('toggleLibraryAdd').addEventListener('click',()=>{const p=document.getElementById('libraryAddPanel');p.hidden=!p.hidden;if(!p.hidden)populateLibraryDestination()});
+    document.getElementById('closeLibraryAdd').addEventListener('click',()=>{document.getElementById('libraryAddForm').reset();document.getElementById('libraryAddPanel').hidden=true});
+    document.getElementById('libraryAddForm').addEventListener('submit',async function(e){
+      e.preventDefault();const dest=document.getElementById('libraryDestination').value;const cap=dest==='__library'?null:state.capsules.find(c=>c.id===dest);
+      const files=Array.from(document.getElementById('libraryFiles').files||[]);const linkTitle=document.getElementById('libraryLinkTitle').value.trim();const linkUrl=document.getElementById('libraryLinkUrl').value.trim();
+      if(!files.length&&!linkUrl)return showToast('파일이나 링크를 추가해 주세요.');
+      const uploaded=[];
+      try{for(const f of files)uploaded.push(await storeFile(cap?cap.id:'library',f))}catch(err){console.error(err);for(const u of uploaded)await removeFileMeta(u);return showToast('파일 업로드에 실패했어요.')}
+      if(cap){cap.files=cap.files||[];cap.files.push(...uploaded);if(linkUrl){cap.links=cap.links||[];cap.links.push({id:'link-'+Date.now(),title:linkTitle||linkUrl,url:linkUrl})}}
+      else{state.resources=state.resources||[];uploaded.forEach(u=>state.resources.push({...u,kind:'file',course:'자료실',capsule:'자료실 직접 저장'}));if(linkUrl)state.resources.push({id:'resource-'+Date.now(),kind:'link',name:linkTitle||linkUrl,url:linkUrl,course:'자료실',capsule:'자료실 직접 저장'})}
+      this.reset();document.getElementById('libraryAddPanel').hidden=true;await persist('자료를 저장했어요.');renderLibrary();renderCapsules();renderHome();
+    });
+
+    function populateSemesterLoadOptions(){const sel=document.getElementById('semesterLoad');sel.innerHTML=Array.from({length:25},(_,i)=>`<option value="${i+1}">${i+1}학점</option>`).join('')}
+    function renderGpa(){
+      populateSemesterLoadOptions();const g=state.gpa||defaultState.gpa;
+      document.getElementById('totalCredits').value=g.total;document.getElementById('completedCredits').value=g.completed;document.getElementById('currentGpa').value=g.current;document.getElementById('targetGpa').value=g.target;
+      document.getElementById('gpaScale').value=String(g.scale);document.getElementById('seasonCredits').value=g.seasonCredits;document.getElementById('comboSeasonCredits').value=g.comboSeasonCredits;document.getElementById('semesterLoad').value=String(g.semesterLoad);
+      document.querySelectorAll('.scale-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.scale)===Number(g.scale)));
+      calculateGpa();
+    }
+    function calculateGpa(){
+      const total=Math.max(0,Number(document.getElementById('totalCredits').value)||0);const completed=Math.max(0,Number(document.getElementById('completedCredits').value)||0);
+      const scale=Number(document.getElementById('gpaScale').value)||4.5;const current=Math.min(scale,Math.max(0,Number(document.getElementById('currentGpa').value)||0));const target=Math.min(scale,Math.max(0,Number(document.getElementById('targetGpa').value)||0));
+      const remaining=Math.max(0,total-completed);const effTotal=Math.max(total,completed);
+      const rawNeeded=remaining>0?(target*effTotal-current*completed)/remaining:NaN;const needed=Number.isFinite(rawNeeded)?Math.max(0,rawNeeded):NaN;
+      const maxFinal=effTotal>0?(current*completed+scale*remaining)/effTotal:0;const possible=maxFinal+1e-9>=target;const pct=effTotal>0?Math.min(100,completed/effTotal*100):0;
+      const load=Math.min(25,Math.max(1,Number(document.getElementById('semesterLoad').value)||15));
+      const summer=Math.min(30,Math.max(0,Number(document.getElementById('seasonCredits').value)||0));
+      const comboSeason=Math.min(30,Math.max(0,Number(document.getElementById('comboSeasonCredits').value)||0));
+      const summerProj=(effTotal+summer)>0?(current*completed+scale*(remaining+summer))/(effTotal+summer):0;
+      const extraReq=possible?0:(scale<=target?Infinity:Math.ceil(Math.max(0,(target*effTotal-current*completed-scale*remaining)/(scale-target))));
+      const extraTerms=Number.isFinite(extraReq)&&extraReq>0?Math.ceil(extraReq/load):0;
+      const termProj=(effTotal+extraTerms*load)>0?(current*completed+scale*(remaining+extraTerms*load))/(effTotal+extraTerms*load):0;
+      const comboBefore=effectiveTotalCalc(effTotal,comboSeason);const comboPts=current*completed+scale*(remaining+comboSeason);const deficit=target*comboBefore-comboPts;
+      const comboReq=deficit<=1e-9?0:(scale>target?Math.ceil(deficit/(scale-target)):Infinity);const comboTerms=Number.isFinite(comboReq)&&comboReq>0?Math.ceil(comboReq/load):0;
+      const comboProj=(comboBefore+comboTerms*load)>0?(comboPts+scale*comboTerms*load)/(comboBefore+comboTerms*load):0;
+      document.getElementById('totalCreditsDisplay').textContent=total+'학점';document.getElementById('completedDisplay').textContent=completed+'학점';document.getElementById('remainingCredits').textContent=remaining+'학점';
+      document.getElementById('creditProgressPct').textContent=pct.toFixed(1)+'%';document.getElementById('creditProgressFill').style.width=pct+'%';
+      document.getElementById('semesterEstimate').textContent=remaining>0?`학기당 ${load}학점 기준 약 ${Math.ceil(remaining/load)}학기 남았어요.`:'졸업 학점을 모두 채웠어요.';
+      document.getElementById('gpaStatus').textContent=possible?'목표 달성 가능':'추가 학점 계획 필요';document.getElementById('goalBadge').textContent=possible?'남은 학점으로 달성 가능':'남은 학점만으로는 부족';
+      document.getElementById('neededGpa').textContent=remaining>0&&Number.isFinite(needed)?needed.toFixed(2):'—';document.getElementById('maxFinalGpa').textContent=maxFinal.toFixed(2);
+      const gap=maxFinal-target;document.getElementById('gpaGap').textContent=(gap>=0?'+':'')+gap.toFixed(2);
+      document.getElementById('seasonCreditValue').textContent=summer;document.getElementById('seasonProjection').textContent=summerProj.toFixed(2);
+      document.getElementById('requiredExtraCredits').textContent=Number.isFinite(extraReq)?extraReq+'학점':'불가';document.getElementById('requiredExtraTerms').textContent=Number.isFinite(extraReq)?extraTerms+'학기':'—';document.getElementById('termProjection').textContent=termProj.toFixed(2);
+      document.getElementById('comboSeasonCreditValue').textContent=comboSeason;document.getElementById('comboSeasonCreditOut').textContent=comboSeason+'학점';document.getElementById('comboExtraCredits').textContent=Number.isFinite(comboReq)?comboReq+'학점':'달성 어려움';document.getElementById('comboExtraTerms').textContent=Number.isFinite(comboReq)?comboTerms+'학기':'—';document.getElementById('comboProjection').textContent=comboProj.toFixed(2);
+      const bar=(id,v)=>document.getElementById(id).style.height=Math.max(2,Math.min(100,v/scale*100))+'%';
+      document.getElementById('currentBarValue').textContent=current.toFixed(2);document.getElementById('neededBarValue').textContent=Number.isFinite(needed)?needed.toFixed(2):'—';document.getElementById('targetBarValue').textContent=target.toFixed(2);document.getElementById('maxBarValue').textContent=maxFinal.toFixed(2);
+      bar('currentBar',current);bar('neededBar',Number.isFinite(needed)?needed:scale);bar('targetBar',target);bar('maxBar',maxFinal);
+    }
+    function effectiveTotalCalc(effTotal,comboSeason){return effTotal+comboSeason}
+    function readGpaInputs(){
+      const scale=Number(document.getElementById('gpaScale').value)||4.5;
+      state.gpa={total:Math.max(0,Number(document.getElementById('totalCredits').value)||0),completed:Math.max(0,Number(document.getElementById('completedCredits').value)||0),current:Math.min(scale,Math.max(0,Number(document.getElementById('currentGpa').value)||0)),target:Math.min(scale,Math.max(0,Number(document.getElementById('targetGpa').value)||0)),scale,seasonCredits:Math.min(30,Math.max(0,Number(document.getElementById('seasonCredits').value)||0)),comboSeasonCredits:Math.min(30,Math.max(0,Number(document.getElementById('comboSeasonCredits').value)||0)),semesterLoad:Math.min(25,Math.max(1,Number(document.getElementById('semesterLoad').value)||15))};
+      document.querySelectorAll('.scale-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.scale)===scale));
+      calculateGpa();
+    }
+    document.querySelectorAll('.scale-btn').forEach(b=>b.addEventListener('click',()=>{document.getElementById('gpaScale').value=b.dataset.scale;readGpaInputs();persist()}));
+    ['totalCredits','completedCredits','currentGpa','targetGpa','seasonCredits','comboSeasonCredits','semesterLoad'].forEach(id=>{
+      document.getElementById(id).addEventListener('input',readGpaInputs);
+      document.getElementById(id).addEventListener('change',async()=>{readGpaInputs();await persist()});
+    });
+
+    function initialize(){renderCountdown();renderHome();renderCapsules();renderLibrary();renderGpa();resetForm()}
+    initialize();
+    initFirebase();
+  </script>
 </body>
 </html>
